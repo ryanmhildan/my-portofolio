@@ -3,6 +3,7 @@
 import {
   siDocker,
   siFastapi,
+  siGooglegemini,
   siGit,
   siJupyter,
   siLaravel,
@@ -16,6 +17,7 @@ import {
   siPandas,
   siPhp,
   siPostgresql,
+  siPydantic,
   siPython,
   siReact,
   siScikitlearn,
@@ -27,8 +29,8 @@ import {
 import { useContent } from "./LangProvider";
 import { Reveal } from "./Reveal";
 
-const web = [siLaravel, siPhp, siLivewire, siNextdotjs, siReact, siTypescript, siTailwindcss, siFastapi, siPostgresql, siMysql, siSqlite, siDocker, siGit];
-const vision = [siPython, siOpencv, siScikitlearn, siNumpy, siPandas, siJupyter, siLeaflet, siOllama];
+const web = [siLaravel, siPhp, siLivewire, siNextdotjs, siReact, siTypescript, siTailwindcss, siFastapi, siPydantic, siPostgresql, siMysql, siSqlite, siDocker, siGit];
+const vision = [siPython, siOpencv, siScikitlearn, siNumpy, siPandas, siJupyter, siLeaflet, siOllama, siGooglegemini];
 
 // Curly bracket from the Skiper31 text-scroll component, kept as the row label's frame.
 function Bracket({ className }: { className?: string }) {

@@ -50,7 +50,8 @@ figcaption { font-size: 13px; color: #48453a; }
 const copy = {
   id: {
     deck: "Portofolio",
-    role: "Software engineer yang juga mengerjakan",
+    role: "Software engineer yang membangun aplikasi web dan",
+    roleAccent: "sistem data.",
     about: "Tentang",
     experience: "Pengalaman",
     work: "Proyek",
@@ -63,7 +64,8 @@ const copy = {
   },
   en: {
     deck: "Portfolio",
-    role: "A software engineer who also works on",
+    role: "A software engineer building web apps and",
+    roleAccent: "data systems.",
     about: "About",
     experience: "Experience",
     work: "Projects",
@@ -82,6 +84,22 @@ const svmRuns = [
   { name: "SVM RBF", acc: 81.2 },
   { name: "RBF + GridSearchCV", acc: 83.0, best: true },
 ];
+
+/**
+ * The points that fit on a project slide above the chips and links.
+ * Each link line (repo or live demo), a second row of stack chips, and a title that wraps to two lines
+ * cost one point. Measured on the printed slides: up to 309 characters of points fit, PDF Mate (347)
+ * and RAB Mate in English (331) ran into the footer, so the last point is dropped past 320.
+ */
+function slidePoints(p: Project): string[] {
+  const budget = Math.max(
+    1,
+    (p.facts ? 4 - p.repos.length - (p.live ? 1 : 0) - (p.stack.length > 4 ? 1 : 0) : 4) - (p.title.length > 18 ? 1 : 0),
+  );
+  const points = p.points.slice(0, budget);
+  while (points.length > 1 && points.reduce((n, x) => n + x.length, 0) > 320) points.pop();
+  return points;
+}
 
 function Foot({ page, total }: { page: number; total: number }) {
   return (
@@ -168,7 +186,7 @@ export function PortfolioDeck({ lang }: { lang: Lang }) {
         <div>
           <h1 className="h-xl">Ryan Muhammad Hildan</h1>
           <p className="h-l" style={{ marginTop: 22, fontSize: 46 }}>
-            {c.role} <span className="accent">computer vision.</span>
+            {c.role} <span className="accent">{c.roleAccent}</span>
           </p>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 40 }}>
@@ -288,13 +306,13 @@ export function PortfolioDeck({ lang }: { lang: Lang }) {
                       </div>
                     )}
                     <ul className="dots">
-                      {/* Each extra repo line, and a second row of stack chips, cost the slide one point. */}
-                      {p.points.slice(0, p.facts ? 4 - p.repos.length - (p.stack.length > 6 ? 1 : 0) : 4).map((pt) => (
+                      {slidePoints(p).map((pt) => (
                         <li key={pt}>{pt}</li>
                       ))}
                     </ul>
                     <div style={{ marginTop: "auto", display: "grid", gap: 6 }}>
-                      <TechChips stack={p.stack} className="chips" />
+                      {/* At most two rows of chips fit above the footer; the full stack stays on the website. */}
+                      <TechChips stack={p.stack.slice(0, 6)} className="chips" />
                       {[...p.repos.map((r) => r.href), ...(p.live ? [p.live] : [])].map((href) => (
                         <p key={href} className="links" style={{ margin: 0 }}>
                           {href.replace("https://", "")}

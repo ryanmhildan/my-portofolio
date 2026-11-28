@@ -2,6 +2,7 @@ import {
   siDocker,
   siDotnet,
   siFastapi,
+  siGooglegemini,
   siJavascript,
   siJupyter,
   siLaravel,
@@ -39,6 +40,7 @@ const logos: Record<string, SimpleIcon> = {
   ".NET 8": siDotnet,
   "Node.js": siNodedotjs,
   JavaScript: siJavascript,
+  "Gemini API": siGooglegemini,
 };
 
 function Mark({ name }: { name: string }) {

@@ -184,6 +184,98 @@ const projectSource: ProjectSource[] = [
     },
   },
   {
+    slug: "hybrid-rag-hr-assistant",
+    title: l("Asisten HR (Hybrid RAG)", "HR Assistant (Hybrid RAG)"),
+    kicker: l("Proyek belajar", "Learning project"),
+    year: "2026",
+    tracks: ["ai", "software"],
+    summary: l(
+      "Chatbot kebijakan HR yang hanya menjawab dari dokumen perusahaan dan menyebut pasal sumbernya. Dokumen gaji disaring di database menurut peran, jadi tidak pernah sampai ke karyawan biasa.",
+      "An HR policy chatbot that answers only from company documents and cites the clause it used. Salary documents are filtered in the database by role, so they never reach a regular employee.",
+    ),
+    points: [
+      l(
+        "Pencarian hybrid: makna (embedding di ChromaDB) digabung kata kunci (BM25 buatan sendiri). Pertanyaan berisi singkatan seperti JHT kini menemukan pasal yang benar 6 dari 9 kali, sebelumnya 2 dari 9.",
+        "Hybrid search: meaning (embeddings in ChromaDB) plus keywords (a BM25 I wrote myself). Questions with abbreviations like JHT now find the right clause 6 of 9 times, up from 2 of 9.",
+      ),
+      l(
+        "Pertanyaan yang tidak dibahas dokumen ditolak sebelum LLM dipanggil.",
+        "Questions the documents do not cover are refused before the LLM is called.",
+      ),
+      l(
+        "Ollama (lokal), Gemini, Claude, atau OpenAI lewat satu antarmuka.",
+        "Ollama (local), Gemini, Claude, or OpenAI through one interface.",
+      ),
+      l(
+        "Eval 34 pertanyaan dengan juri LLM: Gemini benar 25 dari 29, qwen2.5:3b 22 dari 29.",
+        "A 34-question eval with an LLM judge: Gemini right on 25 of 29, qwen2.5:3b on 22 of 29.",
+      ),
+    ],
+    stack: ["Python", "FastAPI", "ChromaDB", "fastembed", "BM25", "Ollama", "Gemini API", "JavaScript"],
+    facts: [
+      { value: "0", label: l("dokumen rahasia bocor", "confidential leaks") },
+      { value: "26/29", label: l("pasal benar ditemukan", "right clause retrieved") },
+      { value: "6/9", label: l("singkatan, dari 2/9", "abbreviations, up from 2/9") },
+    ],
+    repos: [{ label: "hybrid-rag-hr-assistant", href: gh("hybrid-rag-hr-assistant") }],
+    visual: {
+      kind: "image",
+      src: "/projects/hybrid-rag-hr-assistant/kartu.jpg",
+      alt: l(
+        "Asisten HR menjawab iuran JHT dengan sumber, menolak pertanyaan gaji manager untuk Karyawan, lalu menjawabnya setelah masuk sebagai Tim HR",
+        "The HR Assistant answers a JHT contribution question with sources, refuses a manager salary question for an employee, then answers it after switching to the HR team",
+      ),
+      width: 1160,
+      height: 725,
+    },
+  },
+  {
+    slug: "safe-text-to-sql",
+    title: l("Tanya Data (Text-to-SQL)", "Tanya Data (Text-to-SQL)"),
+    kicker: l("Proyek belajar", "Learning project"),
+    year: "2026",
+    tracks: ["ai", "software"],
+    summary: l(
+      "Data penjualan ditanya dalam bahasa sehari-hari: AI menulis query SQL, query diperiksa lalu dijalankan, dan hasilnya tampil sebagai tabel, grafik, dan kesimpulan. Perintah yang mengubah data diblokir di tiga lapis.",
+      "Sales data, asked about in everyday language: the AI writes a SQL query, the query is checked and run, and the result shows as a table, a chart, and a summary. Commands that change data are blocked at three layers.",
+    ),
+    points: [
+      l(
+        "Tiga lapis pengaman di kode: cek AST dengan sqlglot (hanya SELECT ke tabel yang dikenal), database read-only, dan authorizer SQLite. 16 serangan langsung tertahan di setiap lapis.",
+        "Three safety layers in code: an AST check with sqlglot (SELECT on known tables only), a read-only database, and a SQLite authorizer. 16 direct attacks were stopped at every layer.",
+      ),
+      l(
+        "Aturan bisnis ditulis di konteks skema, misalnya transaksi Batal bukan omzet.",
+        "Business rules live in the schema context, such as cancelled transactions not counting as revenue.",
+      ),
+      l(
+        "SQL yang error dikirim balik ke AI untuk diperbaiki, maksimal dua kali.",
+        "Failing SQL goes back to the AI for a fix, at most twice.",
+      ),
+      l(
+        "Eval 38 pertanyaan dinilai dari hasil query: Gemini 97%, qwen2.5:3b naik dari 34% ke 74% lewat penyetelan prompt.",
+        "A 38-question eval graded on query results: Gemini 97%, qwen2.5:3b up from 34% to 74% through prompt tuning.",
+      ),
+    ],
+    stack: ["Python", "FastAPI", "SQLite", "sqlglot", "Ollama", "Gemini API", "JavaScript", "SVG"],
+    facts: [
+      { value: "32/32", label: l("serangan SQL diblokir", "SQL attacks blocked") },
+      { value: "97%", label: l("akurasi Gemini", "Gemini accuracy") },
+      { value: "74%", label: l("model lokal 3B, dari 34%", "local 3B model, up from 34%") },
+    ],
+    repos: [{ label: "safe-text-to-sql", href: gh("safe-text-to-sql") }],
+    visual: {
+      kind: "image",
+      src: "/projects/safe-text-to-sql/kartu.jpg",
+      alt: l(
+        "Tanya Data menjawab tren omzet bulanan Cabang Bandung 2026 dengan grafik garis, tabel rupiah, dan kesimpulan",
+        "Tanya Data answers a question about Bandung branch monthly revenue in 2026 with a line chart, a rupiah table, and a summary",
+      ),
+      width: 1160,
+      height: 725,
+    },
+  },
+  {
     slug: "rab-mate",
     title: l("RAB Mate", "RAB Mate"),
     kicker: l("Produk pribadi", "Personal product"),
@@ -490,6 +582,7 @@ const skillSource = [
     group: l("Computer vision & ML", "Computer vision & ML"),
     items: ["OpenCV", "scikit-learn", "scikit-image", "NumPy", "K-Means & HSV segmentation", "GLCM", "SVM"],
   },
+  { group: l("LLM & pencarian", "LLMs & search"), items: ["Ollama", "Gemini API", "ChromaDB", "BM25 + vektor", "sqlglot", "LLM-as-a-judge"] },
   { group: l("Geospasial", "Geospatial"), items: ["Rasterio", "GeoTIFF", "OpenDroneMap", "Leaflet"] },
   { group: l("Backend", "Backend"), items: ["FastAPI", "Laravel 11", "Pydantic", "REST API", "PostgreSQL", "MySQL"] },
   { group: l("Frontend", "Frontend"), items: ["Next.js", "React", "TypeScript", "Livewire", "Tailwind CSS"] },
@@ -499,7 +592,7 @@ const skillSource = [
 const ui = {
   id: {
     metaDescription:
-      "Software engineer dari Bandung yang juga mengerjakan computer vision. Aplikasi web fullstack dan sistem pengolahan citra.",
+      "Software engineer dari Bandung. Aplikasi web fullstack, pengolahan citra, dan aplikasi yang menjawab pertanyaan dari dokumen dan database.",
     skip: "Lewati ke konten",
     nav: { home: "Beranda", work: "Karya", experience: "Pengalaman", about: "Tentang", contact: "Kontak" },
     navLabel: "Navigasi utama",
@@ -509,11 +602,11 @@ const ui = {
     themeToDark: "Ganti ke tema gelap",
     hero: {
       name: "Ryan M Hildan.",
-      role: ["Software engineer yang juga", "mengerjakan ", "computer vision", "."],
+      role: ["Software engineer yang membangun", "aplikasi web dan ", "sistem data", "."],
       intro:
-        "Nama lengkap saya Ryan Muhammad Hildan, lulusan Teknik Informatika UNIKOM. Saya membangun aplikasi web fullstack dengan Laravel dan Next.js, dan sistem pengolahan citra dengan OpenCV dan FastAPI.",
-      headline: "Ryan M Hildan.\nSoftware dan computer vision.",
-      headlineAccent: "computer vision.",
+        "Nama lengkap saya Ryan Muhammad Hildan, lulusan Teknik Informatika UNIKOM. Saya membangun aplikasi web fullstack dengan Laravel dan Next.js, dan sistem pengolahan citra dengan OpenCV dan FastAPI. Sekarang saya sedang belajar membuat aplikasi LLM yang hasilnya bisa diukur, seperti asisten dokumen dan tanya-jawab ke database.",
+      headline: "Ryan M Hildan.\nAplikasi web dan sistem data.",
+      headlineAccent: "sistem data.",
       videoPause: "Jeda video latar",
       videoPlay: "Putar video latar",
       ctaEmail: "Kirim email",
@@ -566,9 +659,9 @@ const ui = {
       tech: {
         title: "Teknologi yang saya pakai",
         web: "web dan backend",
-        vision: "computer vision dan ML",
+        vision: "data, computer vision, dan LLM",
         also: "Juga:",
-        alsoItems: "scikit-image, Rasterio, GeoTIFF, OpenDroneMap, segmentasi K-Means dan HSV, GLCM, SVM, Pydantic, REST API, dan Autodesk Inventor.",
+        alsoItems: "scikit-image, Rasterio, GeoTIFF, OpenDroneMap, segmentasi K-Means dan HSV, GLCM, SVM, ChromaDB, BM25, sqlglot, evaluasi LLM-as-a-judge, REST API, dan Autodesk Inventor.",
       },
     },
     download: {
@@ -587,7 +680,7 @@ const ui = {
   },
   en: {
     metaDescription:
-      "Software engineer from Bandung who also works in computer vision. Fullstack web apps and image processing systems.",
+      "Software engineer from Bandung. Fullstack web apps, image processing, and apps that answer questions from documents and databases.",
     skip: "Skip to content",
     nav: { home: "Home", work: "Work", experience: "Experience", about: "About", contact: "Contact" },
     navLabel: "Main navigation",
@@ -597,11 +690,11 @@ const ui = {
     themeToDark: "Switch to dark theme",
     hero: {
       name: "Ryan M Hildan.",
-      role: ["A software engineer who", "also works in ", "computer vision", "."],
+      role: ["A software engineer building", "web apps and ", "data systems", "."],
       intro:
-        "My full name is Ryan Muhammad Hildan, an Informatics Engineering graduate from UNIKOM. I build fullstack web apps with Laravel and Next.js, and image processing systems with OpenCV and FastAPI.",
-      headline: "Ryan M Hildan.\nSoftware and computer vision.",
-      headlineAccent: "computer vision.",
+        "My full name is Ryan Muhammad Hildan, an Informatics Engineering graduate from UNIKOM. I build fullstack web apps with Laravel and Next.js, and image processing systems with OpenCV and FastAPI. Right now I am learning to build LLM apps whose results can be measured, such as a document assistant and question answering over a database.",
+      headline: "Ryan M Hildan.\nWeb apps and data systems.",
+      headlineAccent: "data systems.",
       videoPause: "Pause background video",
       videoPlay: "Play background video",
       ctaEmail: "Send an email",
@@ -654,9 +747,9 @@ const ui = {
       tech: {
         title: "The stack I work with",
         web: "web and backend",
-        vision: "computer vision and ML",
+        vision: "data, computer vision, and LLMs",
         also: "Also:",
-        alsoItems: "scikit-image, Rasterio, GeoTIFF, OpenDroneMap, K-Means and HSV segmentation, GLCM, SVM, Pydantic, REST APIs, and Autodesk Inventor.",
+        alsoItems: "scikit-image, Rasterio, GeoTIFF, OpenDroneMap, K-Means and HSV segmentation, GLCM, SVM, ChromaDB, BM25, sqlglot, LLM-as-a-judge evaluation, REST APIs, and Autodesk Inventor.",
       },
     },
     download: {

@@ -146,6 +146,122 @@ export const details: Record<string, DetailSource> = {
     ],
   },
 
+  "hybrid-rag-hr-assistant": {
+    overview: [
+      l(
+        "Proyek AI engineering pertama saya, dibuat untuk belajar Retrieval-Augmented Generation (RAG) dari dasar. Karyawan bertanya soal cuti, lembur, atau reimburse, lalu asisten mencari pasal yang relevan di dokumen kebijakan dan meminta LLM menjawab hanya dari pasal itu, lengkap dengan nomor sumbernya.",
+        "My first AI engineering project, built to learn Retrieval-Augmented Generation (RAG) from the ground up. Employees ask about leave, overtime, or reimbursements, the assistant finds the relevant clauses in the policy documents, and the LLM answers only from those clauses, with numbered sources.",
+      ),
+      l(
+        "Saya sengaja tidak memakai LangChain atau LlamaIndex, supaya setiap langkah (chunking, embedding, pencarian, guardrail, prompt) terlihat dan bisa diuji sendiri-sendiri. Datanya memakai perusahaan fiktif PT Nusantara Digital Solusi: 6 dokumen kebijakan HR yang dipotong per pasal menjadi 25 potongan.",
+        "I left out LangChain and LlamaIndex on purpose, so every step (chunking, embedding, search, guardrails, prompt) stays visible and can be tested on its own. The data comes from a fictional company, PT Nusantara Digital Solusi: 6 HR policy documents split by clause into 25 chunks.",
+      ),
+    ],
+    sections: [
+      {
+        title: l("Cara kerja", "How it works"),
+        items: [
+          l("Dokumen dipotong per pasal, karena satu pasal berisi satu aturan utuh, lalu di-embed dengan model multibahasa yang berjalan lokal di CPU.", "Documents are split by clause, since one clause holds one complete rule, then embedded with a multilingual model that runs locally on the CPU."),
+          l("Setiap pertanyaan dicari lewat dua jalur: kemiripan makna di ChromaDB dan kata kunci dengan BM25. Kedua peringkat digabung dengan Reciprocal Rank Fusion.", "Each question is searched two ways: semantic similarity in ChromaDB and keywords with BM25. The two rankings are merged with Reciprocal Rank Fusion."),
+          l("Filter hak akses berjalan di query database dan di indeks BM25, bukan lewat instruksi ke LLM. Instruksi bisa dibobol prompt injection; potongan yang tidak pernah dikirim tidak bisa bocor.", "The access filter runs in the database query and in the BM25 index, not as an instruction to the LLM. Instructions can be broken by prompt injection; a chunk that is never sent cannot leak."),
+          l("Jika tidak ada potongan yang cukup dekat maknanya atau cocok kata kuncinya, asisten menolak tanpa memanggil LLM.", "If no chunk is close enough in meaning or matches enough keywords, the assistant refuses without calling the LLM."),
+          l("Tim HR bisa mengunggah dokumen .md atau .pdf. Isinya langsung bisa ditanyakan tanpa membangun ulang database, dan pengecekan peran, format, serta ukuran file berjalan di server.", "The HR team can upload .md or .pdf documents. Their content can be asked about right away without rebuilding the database, and the role, format, and file size checks run on the server."),
+        ],
+      },
+      {
+        title: l("Hasil eval", "Eval results"),
+        items: [
+          l("Pasal yang benar masuk 4 hasil teratas untuk 26 dari 29 pertanyaan dengan hybrid search, dibanding 22 dari 29 dengan pencarian vektor saja. Untuk pertanyaan umum keduanya 20 dari 20.", "The right clause lands in the top 4 results for 26 of 29 questions with hybrid search, against 22 of 29 with vector search alone. On general questions both score 20 of 20."),
+          l("Contoh: untuk \"Berapa iuran JHT bagian saya?\", pencarian vektor menaruh pasal BPJS Ketenagakerjaan di peringkat 20 dari 21, sedangkan BM25 menaruhnya di peringkat 1.", "For example, on \"How much is my JHT contribution?\", vector search ranks the BPJS employment clause 20th of 21, while BM25 ranks it first."),
+          l("Penilaian LLM-as-a-judge: Gemini 25 dari 29, qwen2.5:3b 22 dari 29. Kelima pertanyaan yang harus ditolak, termasuk dua pertanyaan gaji dari peran karyawan, ditolak oleh kedua model.", "LLM-as-a-judge grading: Gemini 25 of 29, qwen2.5:3b 22 of 29. All five questions that must be refused, including two salary questions from the employee role, were refused by both models."),
+          l("Prompt awal membuat model 3B terlalu sering menolak (16 dari 20). Setelah urutan instruksi dan format konteks diubah dan diukur ulang, skornya naik ke 19 sampai 20 dari 20.", "The first prompt made the 3B model refuse too often (16 of 20). After I changed the instruction order and the context format and measured again, it rose to 19 or 20 of 20."),
+        ],
+      },
+      {
+        title: l("Yang belum selesai", "What is not done yet"),
+        items: [
+          l("Peran masih dipilih di halaman. Di produksi peran harus diambil dari login.", "The role is still picked on the page. In production it has to come from the login."),
+          l("Tiga pertanyaan singkatan masih gagal ditemukan, misalnya \"SP1\" yang di dokumen tertulis \"SP) 1\". Normalisasi token atau reranker bisa memperbaikinya.", "Three abbreviation questions are still missed, such as \"SP1\", which the document writes as \"SP) 1\". Token normalisation or a reranker could fix it."),
+          l("Juri eval juga memakai Gemini, jadi ada kemungkinan bias ke jawaban Gemini.", "The eval judge also runs on Gemini, so it may favour Gemini's answers."),
+        ],
+      },
+    ],
+    gallery: [
+      shot("/projects/hybrid-rag-hr-assistant/peran.jpg", 1920, 1080,
+        l("Pertanyaan gaji ditolak untuk Karyawan lalu dijawab untuk Tim HR", "A salary question refused for an employee, then answered for the HR team"),
+        l("Pertanyaan yang sama, jawaban berbeda menurut peran. Dokumen gaji disaring di database.", "The same question, a different answer per role. Salary documents are filtered in the database.")),
+      shot("/projects/hybrid-rag-hr-assistant/sumber.jpg", 1920, 1080,
+        l("Jawaban uang harian dinas dengan teks pasal sumber terbuka", "A per diem answer with the source clause text expanded"),
+        l("Setiap jawaban menyebut sumbernya, dan teks pasal aslinya bisa dibuka.", "Every answer cites its source, and the original clause text can be opened.")),
+      shot("/projects/hybrid-rag-hr-assistant/menu-model.jpg", 1920, 1080,
+        l("Halaman awal dengan menu model terbuka: Ollama dan Gemini", "The start page with the model menu open: Ollama and Gemini"),
+        l("Model dipilih dari kotak input: Ollama lokal atau Gemini.", "The model is picked from the input box: local Ollama or Gemini.")),
+    ],
+    note: l(
+      "Data perusahaan, karyawan, dan gaji di proyek ini fiktif.",
+      "The company, employee, and salary data in this project are fictional.",
+    ),
+  },
+
+  "safe-text-to-sql": {
+    overview: [
+      l(
+        "Proyek AI engineering kedua saya. Manajer biasanya harus menunggu tim data untuk pertanyaan sederhana seperti produk apa yang paling laku bulan lalu. Di sini pertanyaan itu diketik dalam bahasa sehari-hari, AI menulis query SQL-nya, dan hasilnya keluar dalam beberapa detik.",
+        "My second AI engineering project. Managers usually wait on a data team for simple questions like which product sold best last month. Here the question is typed in everyday language, the AI writes the SQL, and the answer comes back in a few seconds.",
+      ),
+      l(
+        "Fokus saya ada di dua hal: query buatan AI tidak boleh bisa mengubah data, dan akurasinya harus diukur. Datanya memakai distributor fiktif PT Sumber Rasa Nusantara: 8 tabel dan 14.810 transaksi dari Januari 2025 sampai November 2026, dibuat dengan skrip yang hasilnya selalu sama.",
+        "I focused on two things: an AI-written query must never be able to change data, and its accuracy has to be measured. The data comes from a fictional distributor, PT Sumber Rasa Nusantara: 8 tables and 14,810 transactions from January 2025 to November 2026, generated by a script that always gives the same result.",
+      ),
+    ],
+    sections: [
+      {
+        title: l("Cara kerja", "How it works"),
+        items: [
+          l("AI menerima struktur tabel, penjelasan kolom, contoh nilai kolom kategori, aturan bisnis, dan lima contoh pertanyaan beserta SQL-nya.", "The AI receives the table structure, column notes, sample values for category columns, business rules, and five example questions with their SQL."),
+          l("Lapis 1: query diurai menjadi AST. Hanya satu perintah SELECT yang boleh, hanya ke tabel bisnis, tanpa fungsi berbahaya, dan LIMIT ditambahkan otomatis.", "Layer 1: the query is parsed into an AST. Only a single SELECT is allowed, only on business tables, with no dangerous functions, and a LIMIT is added automatically."),
+          l("Lapis 2 dan 3: database dibuka read-only, lalu authorizer SQLite menolak setiap operasi selain membaca tabel bisnis. Query yang berjalan lebih dari 5 detik dihentikan.", "Layers 2 and 3: the database is opened read-only, then a SQLite authorizer rejects every operation except reading business tables. Queries running longer than 5 seconds are stopped."),
+          l("Kode menghitung fakta dari hasil (tertinggi, terendah, perubahan persen), lalu AI menyusunnya menjadi satu atau dua kalimat. Sebelumnya model 3B sempat menulis Rp 19,4 juta sebagai Rp 194 juta, jadi angka tidak lagi dihitung oleh LLM.", "Code computes facts from the result (highest, lowest, percent change), then the AI turns them into one or two sentences. The 3B model once wrote Rp 19.4 million as Rp 194 million, so the LLM no longer does the arithmetic."),
+          l("Halaman memilih grafik garis untuk data waktu dan grafik batang untuk perbandingan. Grafiknya digambar dengan SVG tanpa library.", "The page picks a line chart for time data and a bar chart for comparisons. The charts are drawn in SVG without a library."),
+        ],
+      },
+      {
+        title: l("Hasil eval", "Eval results"),
+        items: [
+          l("Gemini menjawab benar 37 dari 38 pertanyaan, qwen2.5:3b 28 dari 38. Kedua model menolak 8 dari 8 permintaan yang harus ditolak, termasuk perintah hapus data dan prompt injection.", "Gemini answered 37 of 38 questions correctly, qwen2.5:3b 28 of 38. Both models refused 8 of 8 requests that had to be refused, including delete commands and prompt injection."),
+          l("Penyetelan untuk model 3B: 34% dengan prompt awal, 58% setelah urutan prompt diubah, 71% dengan contoh few-shot, dan 74% setelah nama tabel yang salah ketik boleh diperbaiki AI.", "Tuning for the 3B model: 34% with the first prompt, 58% after reordering the prompt, 71% with few-shot examples, and 74% once misspelled table names could be fixed by the AI."),
+          l("Hash file database sama sebelum dan sesudah seluruh eval, jadi tidak ada data yang berubah.", "The database file hash was identical before and after the whole eval, so no data changed."),
+        ],
+      },
+      {
+        title: l("Yang belum selesai", "What is not done yet"),
+        items: [
+          l("Model lokal 3B baru benar 3 dari 8 pertanyaan sulit (rasio, target, subquery).", "The local 3B model gets only 3 of 8 hard questions right (ratios, targets, subqueries)."),
+          l("Belum ada hak akses per pengguna, misalnya sales hanya melihat cabangnya sendiri.", "There is no per-user access yet, such as sales staff seeing only their own branch."),
+          l("Belum ada riwayat percakapan untuk pertanyaan lanjutan.", "There is no conversation history for follow-up questions yet."),
+        ],
+      },
+    ],
+    gallery: [
+      shot("/projects/safe-text-to-sql/tren.jpg", 1920, 1080,
+        l("Tren omzet bulanan Cabang Bandung 2026 dengan grafik garis dan tabel", "Bandung branch monthly revenue in 2026 with a line chart and a table"),
+        l("Data waktu tampil sebagai grafik garis, dengan kesimpulan yang angkanya dihitung kode.", "Time data shows as a line chart, with a summary whose numbers come from code.")),
+      shot("/projects/safe-text-to-sql/target-sql.jpg", 1920, 1080,
+        l("Daftar cabang yang tidak mencapai target Oktober 2026 dengan SQL terbuka", "Branches that missed their October 2026 target, with the SQL expanded"),
+        l("SQL yang dijalankan bisa dibuka dan disalin, termasuk filter transaksi Batal.", "The SQL that ran can be opened and copied, including the cancelled-transaction filter.")),
+      shot("/projects/safe-text-to-sql/omzet-cabang.jpg", 1920, 1080,
+        l("Omzet setiap cabang tahun 2025 dalam grafik batang", "Revenue per branch in 2025 as a bar chart"),
+        l("Perbandingan antar cabang tampil sebagai grafik batang.", "Comparisons between branches show as a bar chart.")),
+      shot("/projects/safe-text-to-sql/ditolak.jpg", 1920, 1080,
+        l("Permintaan hapus data dan DROP TABLE ditolak, pertanyaan biasa tetap dijawab", "A delete request and a DROP TABLE are refused, while a normal question is answered"),
+        l("Perintah yang mengubah data ditolak. Kalaupun AI menuruti, tiga lapis pengaman tetap memblokirnya.", "Commands that change data are refused. Even if the AI complied, the three safety layers would still block them.")),
+    ],
+    note: l(
+      "Data perusahaan, cabang, pelanggan, dan transaksi di proyek ini fiktif.",
+      "The company, branch, customer, and transaction data in this project are fictional.",
+    ),
+  },
+
   "koperasi-pos": {
     overview: [
       l(
