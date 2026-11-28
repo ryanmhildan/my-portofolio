@@ -107,6 +107,10 @@ export const details: Record<string, DetailSource> = {
         "Tiga prinsip dipegang di seluruh aplikasi: angka dihitung server, setiap harga punya sumber, dan AI hanya membantu sementara manusia yang memutuskan.",
         "Three principles run through the whole app: numbers are computed on the server, every price has a source, and the AI only assists while people make the decisions.",
       ),
+      l(
+        "Setelah MVP, saya menambah kop surat per organisasi, pratinjau PDF di dalam web, mode AI lewat API, dan tampilan baru dengan shadcn/ui. Dokumen yang sudah terbit tidak ikut berubah, karena PDF-nya disimpan saat terbit.",
+        "After the MVP, I added a per-organisation letterhead, an in-app PDF preview, an API mode for the AI, and a new look built with shadcn/ui. Documents already issued do not change, since their PDFs are stored when they are issued.",
+      ),
     ],
     sections: [
       {
@@ -114,15 +118,16 @@ export const details: Record<string, DetailSource> = {
         items: [
           l("RAB: item material, jasa, upah, dan peralatan; pajak dan diskon; versi, perbandingan versi, approval; impor dan ekspor XLSX.", "Estimates: material, service, labour, and equipment items; tax and discounts; versions, version comparison, approval; XLSX import and export."),
           l("Katalog harga dengan riwayat per item, pemasok, referensi, dan verifikasi oleh approver.", "A price catalogue with per-item history, suppliers, references, and approver verification."),
-          l("Dokumen terbit dengan nomor resmi, snapshot beku, kode verifikasi di tiap halaman, dan pratinjau PDF di dalam web.", "Issued documents with official numbers, frozen snapshots, a verification code on every page, and in-browser PDF preview."),
+          l("Dokumen terbit dengan nomor resmi, snapshot beku, kode verifikasi di tiap halaman, kop surat unggahan sendiri, dan pratinjau PDF di dalam web (pdf.js) yang tetap jalan di ponsel.", "Issued documents with official numbers, frozen snapshots, a verification code on every page, a custom uploaded letterhead, and an in-app PDF preview (pdf.js) that also works on phones."),
           l("Penawaran dengan termin, invoice per termin, dan pembayaran parsial dengan sisa tagihan.", "Quotations with payment terms, invoices per term, and partial payments with outstanding balances."),
           l("SPK dari penawaran yang diterima, dan BAST sebagian atau akhir dengan kontrol volume kumulatif.", "Work orders from accepted quotations, and partial or final handovers with cumulative volume control."),
         ],
       },
       {
-        title: l("Asisten AI lokal", "Local AI assistant"),
+        title: l("Asisten AI (lokal atau API)", "AI assistant (local or API)"),
         items: [
-          l("Berjalan di komputer pengguna lewat Hermes Agent dan Ollama, tanpa cadangan cloud.", "Runs on the user's machine through Hermes Agent and Ollama, with no cloud fallback."),
+          l("Bawaannya berjalan di komputer pengguna lewat Hermes Agent dan Ollama.", "By default it runs on the user's machine through Hermes Agent and Ollama."),
+          l("Mode API memakai penyedia kompatibel OpenAI (Groq, Gemini, OpenRouter) tanpa perlu GPU. Ini pilihan sadar, bukan cadangan otomatis: halaman menyebut host yang menerima data, dan tidak ada perpindahan otomatis antara dua mode.", "API mode uses an OpenAI-compatible provider (Groq, Gemini, OpenRouter) with no GPU needed. It is a deliberate choice, not an automatic fallback: the page names the host that receives the data, and there is no automatic switching between the two modes."),
           l("Membuat draft item RAB dari deskripsi dan mengekstrak item dari berkas PDF, XLSX, atau CSV dengan rujukan halaman dan baris.", "Drafts estimate items from a description and extracts items from PDF, XLSX, or CSV files with page and row references."),
           l("Chat proyek menjawab dari data proyek dengan kutipan sumber; setiap jawaban diperiksa kode dan ditandai bila meragukan.", "Project chat answers from project data with cited sources; every answer is checked in code and flagged when doubtful."),
           l("Hanya membaca lewat tool read-only: tidak pernah mengubah RAB atau menerbitkan dokumen.", "Reads only through read-only tools: it never edits an estimate or issues a document."),
@@ -132,6 +137,7 @@ export const details: Record<string, DetailSource> = {
         title: l("Teknologi dan keamanan", "Stack and security"),
         items: [
           l("Frontend Next.js 16, TypeScript strict, TanStack Query, React Hook Form dan Zod.", "Next.js 16 frontend, strict TypeScript, TanStack Query, React Hook Form and Zod."),
+          l("Tampilan shadcn/ui: sidebar yang bisa diciutkan (Ctrl+B), palet perintah (Ctrl+K), dan tema terang, gelap, atau ikuti sistem.", "A shadcn/ui interface: a collapsible sidebar (Ctrl+B), a command palette (Ctrl+K), and light, dark, or system themes."),
           l("Backend FastAPI, SQLAlchemy 2, Alembic, ReportLab untuk PDF, PostgreSQL 17 di Docker.", "FastAPI backend, SQLAlchemy 2, Alembic, ReportLab for PDFs, PostgreSQL 17 in Docker."),
           l("Sesi server-side dengan token CSRF, kata sandi Argon2id, dan isolasi data per organisasi di setiap query.", "Server-side sessions with CSRF tokens, Argon2id passwords, and per-organisation data isolation on every query."),
           l("534 tes backend dan 188 tes frontend, termasuk tes penerimaan MVP 11 langkah.", "534 backend tests and 188 frontend tests, including an 11-step MVP acceptance test."),
@@ -139,10 +145,10 @@ export const details: Record<string, DetailSource> = {
       },
     ],
     gallery: [
-      shot("/projects/rabmate/rab.jpg", 800, 513, l("Ruang kerja RAB", "Estimate workspace"), l("Ruang kerja RAB: versi, item bersumber, dan ringkasan biaya.", "Estimate workspace: versions, sourced items, and the cost summary.")),
-      shot("/projects/rabmate/chat-proyek.jpg", 800, 513, l("Chat proyek dengan asisten lokal", "Project chat with the local assistant"), l("Chat proyek: jawaban model lokal dengan kutipan sumber.", "Project chat: local model answers with cited sources.")),
-      shot("/projects/rabmate/dokumen-terbit.jpg", 800, 513, l("Daftar dokumen terbit", "Issued documents"), l("Dokumen terbit: snapshot beku, berkas tersimpan, hash integritas.", "Issued documents: frozen snapshots, stored files, integrity hashes.")),
-      shot("/projects/rabmate/katalog-harga.jpg", 800, 513, l("Katalog harga", "Price catalogue"), l("Katalog harga: harga terverifikasi dipisahkan dari yang terbaru.", "Price catalogue: verified prices kept apart from the latest ones.")),
+      shot("/projects/rabmate/rab-v2.jpg", 800, 512, l("Ruang kerja RAB", "Estimate workspace"), l("Ruang kerja RAB: versi, item bersumber, dan ringkasan biaya.", "Estimate workspace: versions, sourced items, and the cost summary.")),
+      shot("/projects/rabmate/chat-proyek-v2.jpg", 800, 512, l("Chat proyek dengan asisten AI", "Project chat with the AI assistant"), l("Chat proyek: jawaban dengan kutipan sumber dan data yang dipakai.", "Project chat: answers with cited sources and the data used.")),
+      shot("/projects/rabmate/dokumen-terbit-v2.jpg", 800, 512, l("Daftar dokumen terbit", "Issued documents"), l("Dokumen terbit: snapshot beku, berkas tersimpan, hash integritas.", "Issued documents: frozen snapshots, stored files, integrity hashes.")),
+      shot("/projects/rabmate/katalog-harga-v2.jpg", 800, 512, l("Katalog harga", "Price catalogue"), l("Katalog harga: harga terverifikasi dipisahkan dari yang terbaru.", "Price catalogue: verified prices kept apart from the latest ones.")),
     ],
   },
 

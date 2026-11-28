@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import { getContent, hasLocale, locales } from "@/data/content";
 
 // Link preview card for LinkedIn, WhatsApp, and the like. Project pages inherit it.
-export const alt = "Ryan Muhammad Hildan, software engineer: web apps and data systems";
+export const alt = "Ryan Muhammad Hildan, software engineer growing into AI";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

@@ -147,8 +147,8 @@ const projectSource: ProjectSource[] = [
     year: "2026",
     tracks: ["software", "ai"],
     summary: l(
-      "Aplikasi penyusun Rencana Anggaran Biaya dan dokumen turunannya, dari penawaran sampai BAST. Asisten AI-nya berjalan lokal di komputer pengguna dan hanya membaca data, tidak pernah mengubah angka.",
-      "An app for drafting cost estimates (RAB) and the documents that follow, from quotation to handover report. Its assistant runs locally on the user's machine and only reads data, it never changes a number.",
+      "Aplikasi penyusun Rencana Anggaran Biaya dan dokumen turunannya, dari penawaran sampai BAST. Asisten AI-nya berjalan lokal lewat Ollama atau lewat API seperti Groq dan Gemini, dan hanya membaca data, tidak pernah mengubah angka.",
+      "An app for drafting cost estimates (RAB) and the documents that follow, from quotation to handover report. Its assistant runs locally through Ollama or through an API such as Groq or Gemini, and only reads data, it never changes a number.",
     ),
     points: [
       l(
@@ -160,15 +160,19 @@ const projectSource: ProjectSource[] = [
         "Every catalog price keeps its supplier, reference, and verification status.",
       ),
       l(
-        "Asisten lokal (Hermes Agent + Ollama) untuk draft item RAB, ekstraksi item dari PDF/XLSX, dan chat proyek dengan kutipan sumber.",
-        "A local assistant (Hermes Agent + Ollama) drafts line items, extracts items from PDF/XLSX files, and answers project questions with cited sources.",
+        "Asisten AI untuk draft item RAB, ekstraksi item dari PDF/XLSX, dan chat proyek dengan kutipan sumber. Berjalan lokal (Hermes Agent + Ollama) atau lewat API kompatibel OpenAI, dan dalam mode API halaman menyebut host yang menerima data.",
+        "An AI assistant drafts line items, extracts items from PDF/XLSX files, and answers project questions with cited sources. It runs locally (Hermes Agent + Ollama) or through an OpenAI-compatible API, and in API mode the page names the host that receives the data.",
       ),
       l(
         "Enam peran pengguna, isolasi data per organisasi, dan audit log.",
         "Six user roles, per-organization data isolation, and an audit log.",
       ),
+      l(
+        "Kop surat unggahan sendiri di semua PDF, dan pratinjau PDF di dalam web, jadi dokumen tetap bisa dibuka di ponsel.",
+        "A custom uploaded letterhead on every PDF, and an in-app PDF preview, so documents still open on a phone.",
+      ),
     ],
-    stack: ["Next.js", "FastAPI", "PostgreSQL", "Ollama", "Docker"],
+    stack: ["Next.js", "FastAPI", "PostgreSQL", "Ollama", "Docker", "shadcn/ui"],
     facts: [
       { value: "534", label: l("tes backend", "backend tests") },
       { value: "188", label: l("tes frontend", "frontend tests") },
@@ -177,10 +181,13 @@ const projectSource: ProjectSource[] = [
     repos: [{ label: "rabmate-ai", href: gh("rabmate-ai") }],
     visual: {
       kind: "image",
-      src: "/projects/rabmate/dashboard.jpg",
-      alt: l("Dashboard RABmate AI berisi ringkasan proyek dan RAB", "RABmate AI dashboard with project and estimate summaries"),
+      src: "/projects/rabmate/dashboard-v2.jpg",
+      alt: l(
+        "Dashboard RABmate AI: kartu ringkasan proyek, tagihan, dan approval, serta grafik tagihan dan pembayaran enam bulan terakhir",
+        "RABmate AI dashboard: summary cards for projects, invoices, and approvals, and a chart of invoices and payments over six months",
+      ),
       width: 800,
-      height: 513,
+      height: 512,
     },
   },
   {
@@ -592,7 +599,7 @@ const skillSource = [
 const ui = {
   id: {
     metaDescription:
-      "Software engineer dari Bandung. Aplikasi web fullstack, pengolahan citra, dan aplikasi yang menjawab pertanyaan dari dokumen dan database.",
+      "Software engineer dari Bandung yang sedang mendalami AI. Aplikasi web fullstack, pengolahan citra, dan aplikasi LLM yang menjawab dari dokumen dan database.",
     skip: "Lewati ke konten",
     nav: { home: "Beranda", work: "Karya", experience: "Pengalaman", about: "Tentang", contact: "Kontak" },
     navLabel: "Navigasi utama",
@@ -602,11 +609,11 @@ const ui = {
     themeToDark: "Ganti ke tema gelap",
     hero: {
       name: "Ryan M Hildan.",
-      role: ["Software engineer yang membangun", "aplikasi web dan ", "sistem data", "."],
+      role: ["Software engineer,", " ", "sedang mendalami AI", "."],
       intro:
         "Nama lengkap saya Ryan Muhammad Hildan, lulusan Teknik Informatika UNIKOM. Saya membangun aplikasi web fullstack dengan Laravel dan Next.js, dan sistem pengolahan citra dengan OpenCV dan FastAPI. Sekarang saya sedang belajar membuat aplikasi LLM yang hasilnya bisa diukur, seperti asisten dokumen dan tanya-jawab ke database.",
-      headline: "Ryan M Hildan.\nAplikasi web dan sistem data.",
-      headlineAccent: "sistem data.",
+      headline: "Ryan M Hildan.\nSoftware engineer, sedang mendalami AI.",
+      headlineAccent: "sedang mendalami AI.",
       videoPause: "Jeda video latar",
       videoPlay: "Putar video latar",
       ctaEmail: "Kirim email",
@@ -680,7 +687,7 @@ const ui = {
   },
   en: {
     metaDescription:
-      "Software engineer from Bandung. Fullstack web apps, image processing, and apps that answer questions from documents and databases.",
+      "Software engineer from Bandung, growing into AI. Fullstack web apps, image processing, and LLM apps that answer from documents and databases.",
     skip: "Skip to content",
     nav: { home: "Home", work: "Work", experience: "Experience", about: "About", contact: "Contact" },
     navLabel: "Main navigation",
@@ -690,11 +697,11 @@ const ui = {
     themeToDark: "Switch to dark theme",
     hero: {
       name: "Ryan M Hildan.",
-      role: ["A software engineer building", "web apps and ", "data systems", "."],
+      role: ["A software engineer,", " ", "growing into AI", "."],
       intro:
         "My full name is Ryan Muhammad Hildan, an Informatics Engineering graduate from UNIKOM. I build fullstack web apps with Laravel and Next.js, and image processing systems with OpenCV and FastAPI. Right now I am learning to build LLM apps whose results can be measured, such as a document assistant and question answering over a database.",
-      headline: "Ryan M Hildan.\nWeb apps and data systems.",
-      headlineAccent: "data systems.",
+      headline: "Ryan M Hildan.\nSoftware engineer, growing into AI.",
+      headlineAccent: "growing into AI.",
       videoPause: "Pause background video",
       videoPlay: "Play background video",
       ctaEmail: "Send an email",
