@@ -11,7 +11,7 @@ import { ease } from "./Reveal";
 import { SectionHead } from "./SectionHead";
 import { TechChips } from "./TechChips";
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function ProjectCard({ project, index, wide }: { project: Project; index: number; wide: boolean }) {
   const { dict } = useContent();
   const lang = useLang();
   const detailHref = `/${lang}/projects/${project.slug}`;
@@ -25,7 +25,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       viewport={{ once: true, margin: "-8% 0px" }}
       transition={{ duration: 0.6, ease }}
       data-liquid="card"
-      className="grid grid-cols-1 gap-6 rounded-[2rem] border border-line bg-surface p-4 sm:p-6"
+      // A lone last card takes the whole row, with the picture beside the text instead of above it.
+      className={`grid grid-cols-1 gap-6 rounded-[2rem] border border-line bg-surface p-4 sm:p-6 ${
+        wide ? "md:col-span-2 lg:grid-cols-2 lg:items-center lg:gap-10" : ""
+      }`}
     >
       <ProjectVisual project={project} />
 
@@ -128,7 +131,7 @@ export function Work() {
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {list.map((p, i) => (
-            <ProjectCard key={p.slug} project={p} index={i} />
+            <ProjectCard key={p.slug} project={p} index={i} wide={list.length % 2 === 1 && i === list.length - 1} />
           ))}
         </AnimatePresence>
       </div>
