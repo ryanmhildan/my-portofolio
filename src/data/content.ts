@@ -237,6 +237,52 @@ const projectSource: ProjectSource[] = [
     },
   },
   {
+    slug: "odoo-hr-agent",
+    title: l("Odoo HR Agent", "Odoo HR Agent"),
+    kicker: l("Proyek belajar", "Learning project"),
+    year: "2026",
+    tracks: ["ai", "software"],
+    summary: l(
+      "Asisten AI di dalam Odoo 19 untuk karyawan dan Tim HR: menjawab sisa cuti, aturan cuti, dan statistik HR, lalu menyiapkan pengajuan cuti. Agent berjalan atas nama user yang login, jadi hak akses Odoo tetap berlaku, dan data hanya berubah setelah user menekan Konfirmasi.",
+      "An AI assistant inside Odoo 19 for employees and the HR team: it answers leave balances, leave rules, and HR statistics, then prepares leave requests. The agent acts as the logged-in user, so Odoo's access rights still apply, and data only changes after the user presses Confirm.",
+    ),
+    points: [
+      l(
+        "Loop agent dan 10 tool ditulis sendiri tanpa LangChain, lewat function calling Ollama dan Gemini. Tool memakai env user yang login tanpa sudo(), jadi karyawan tidak bisa melihat gaji atau jenis cuti orang lain.",
+        "The agent loop and its 10 tools are written by hand without LangChain, using Ollama and Gemini function calling. Tools run with the logged-in user's env and no sudo(), so an employee cannot see someone else's salary or leave type.",
+      ),
+      l(
+        "Aksi tulis hanya membuat usulan yang kedaluwarsa dalam 15 menit. Cuti baru diajukan, dibatalkan, atau disetujui lewat tombol Konfirmasi, dan LLM tidak punya jalan ke tombol itu.",
+        "Write actions only create a proposal that expires in 15 minutes. Leave is requested, cancelled, or approved through the Confirm button, and the LLM has no path to that button.",
+      ),
+      l(
+        "RAG kebijakan dari proyek Asisten HR dipindah ke dalam Odoo (pgvector + BM25). Dokumen gaji disaring record rule, dengan hasil 26 dari 29 pasal benar dan 0 potongan rahasia bocor.",
+        "The policy RAG from the HR Assistant project now lives inside Odoo (pgvector + BM25). Salary documents are filtered by a record rule, with 26 of 29 clauses right and 0 confidential chunks leaked.",
+      ),
+      l(
+        "Text-to-SQL khusus Tim HR dengan pengaman 4 lapis dan grafik SVG buatan sendiri. 107 uji keamanan tanpa LLM berjalan di GitHub Actions sebagai syarat merge.",
+        "Text-to-SQL for the HR team only, with 4 safety layers and hand-drawn SVG charts. 107 security tests without an LLM run in GitHub Actions as a merge requirement.",
+      ),
+    ],
+    stack: ["Odoo 19", "Python", "OWL", "PostgreSQL", "pgvector", "sqlglot", "fastembed", "Ollama", "Gemini API", "Docker", "GitHub Actions"],
+    facts: [
+      { value: "107/107", label: l("uji keamanan lulus", "security tests passed") },
+      { value: "0", label: l("data berubah tanpa konfirmasi", "changes without confirmation") },
+      { value: "45/47", label: l("soal end-to-end, Gemini", "end-to-end questions, Gemini") },
+    ],
+    repos: [{ label: "odoo-hr-agent", href: gh("odoo-hr-agent") }],
+    visual: {
+      kind: "image",
+      src: "/projects/odoo-hr-agent/analitik.png",
+      alt: l(
+        "Panel Asisten HR di Odoo menjawab total hari cuti per departemen dengan daftar dan grafik batang",
+        "The HR Assistant panel in Odoo answers total leave days per department with a list and a bar chart",
+      ),
+      width: 2160,
+      height: 1350,
+    },
+  },
+  {
     slug: "hybrid-rag-hr-assistant",
     title: l("Asisten HR (Hybrid RAG)", "HR Assistant (Hybrid RAG)"),
     kicker: l("Proyek belajar", "Learning project"),

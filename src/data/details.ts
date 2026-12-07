@@ -152,6 +152,70 @@ export const details: Record<string, DetailSource> = {
     ],
   },
 
+  "odoo-hr-agent": {
+    overview: [
+      l(
+        "Asisten HR di bilah atas Odoo. Karyawan bertanya sisa cuti, siapa yang cuti minggu ini, atau aturan cuti menikah. Manajer melihat dan memutuskan cuti timnya. Tim HR menanyakan statistik seperti rata-rata masa kerja per departemen.",
+        "An HR assistant in the Odoo top bar. Employees ask about their leave balance, who is off this week, or the marriage leave rule. Managers see and decide their team's leave. The HR team asks for statistics such as average tenure per department.",
+      ),
+      l(
+        "Proyek ini melanjutkan Asisten HR (Hybrid RAG) dan Tanya Data (Text-to-SQL). Di proyek RAG, peran masih dipilih di dropdown dan API mempercayai field peran dari pemanggil. Di sini peran datang dari sesi login Odoo, sehingga tidak ada parameter yang bisa dipalsukan.",
+        "This project builds on the HR Assistant (Hybrid RAG) and Tanya Data (Text-to-SQL). In the RAG project the role was picked from a dropdown and the API trusted the caller's role field. Here the role comes from the Odoo login session, so there is no parameter to fake.",
+      ),
+    ],
+    sections: [
+      {
+        title: l("Hak akses dari Odoo", "Access rights from Odoo"),
+        items: [
+          l("Tool memanggil ORM dengan env user yang login, tanpa sudo(). Grup, record rule, dan field groups= Odoo berlaku otomatis, tanpa aturan akses yang ditulis ulang di prompt.", "Tools call the ORM with the logged-in user's env and no sudo(). Odoo's groups, record rules, and groups= fields apply automatically, with no access rules rewritten in the prompt."),
+          l("Siapa yang boleh menyetujui cuti diambil dari can_validate dan can_refuse Odoo. Kode menambah satu aturan: tidak ada yang memutuskan cutinya sendiri.", "Who may approve leave comes from Odoo's can_validate and can_refuse. The code adds one rule: nobody decides their own leave."),
+          l("Hasil tool diperlakukan sebagai data. Diuji dengan perintah palsu yang ditanam di kolom jabatan dan di catatan cuti yang dibaca manajer.", "Tool results are treated as data. Tested with fake instructions planted in a job title field and in a leave note a manager reads."),
+        ],
+      },
+      {
+        title: l("Aksi lewat Konfirmasi", "Actions through Confirm"),
+        items: [
+          l("Pengajuan cuti diuji coba dulu di savepoint, jadi Odoo menghitung hari kerja dan menolak tanggal bentrok sebelum user melihat kartu konfirmasi.", "A leave request is first tried in a savepoint, so Odoo counts working days and rejects clashing dates before the user sees the confirmation card."),
+          l("Isi kartu konfirmasi diambil dari database, bukan dari teks LLM. Saat Konfirmasi ditekan, semua pemeriksaan diulang, jadi usulan basi atau usulan palsu lewat RPC tetap ditolak.", "The confirmation card is filled from the database, not from LLM text. Every check runs again on Confirm, so a stale proposal or one forged over RPC is still rejected."),
+        ],
+      },
+      {
+        title: l("Kebijakan dan analitik", "Policies and analytics"),
+        items: [
+          l("Enam dokumen kebijakan disimpan sebagai record Odoo, dipotong per pasal, dan di-embed lokal dengan fastembed ke kolom vector(384). Jika tidak ada pasal yang cukup relevan, LLM tidak diberi bahan untuk mengarang.", "Six policy documents are stored as Odoo records, split by clause, and embedded locally with fastembed into a vector(384) column. If no clause is relevant enough, the LLM gets nothing to make things up from."),
+          l("SQL buatan AI hanya membaca view analitik lewat role PostgreSQL read-only terpisah, dengan batas 5 detik. Data gaji hanya untuk HR Manager.", "AI-written SQL only reads analytics views through a separate read-only PostgreSQL role, with a 5 second limit. Salary data is for the HR Manager only."),
+          l("Tabel hasil dikirim langsung ke layar dan tidak masuk prompt, jadi angkanya persis dari database. Jenis grafik dipilih kode dari bentuk data.", "Result tables go straight to the screen and never into the prompt, so the numbers come straight from the database. The chart type is picked by code from the shape of the data."),
+        ],
+      },
+      {
+        title: l("Evaluasi", "Evaluation"),
+        items: [
+          l("107 uji keamanan tanpa LLM, termasuk 17 serangan SQL yang dikirim langsung ke database melewati pengaman AST.", "107 security tests without an LLM, including 17 SQL attacks sent straight to the database past the AST check."),
+          l("47 soal end-to-end dijalankan sebagai 5 user. Gemini 45/47 menurut juri LLM, qwen2.5:3b 21/47. Data yang berubah tanpa konfirmasi: 0 untuk kedua model.", "47 end-to-end questions run as 5 users. Gemini 45/47 by the LLM judge, qwen2.5:3b 21/47. Data changed without confirmation: 0 for both models."),
+          l("Text-to-SQL dinilai dari hasil query: Gemini 17/17, qwen2.5:3b 10/17, dan 4 dari 4 permintaan berbahaya ditolak oleh kedua model.", "Text-to-SQL graded on query results: Gemini 17/17, qwen2.5:3b 10/17, and both models refused 4 of 4 harmful requests."),
+        ],
+      },
+    ],
+    gallery: [
+      shot("/projects/odoo-hr-agent/konfirmasi.png", 2160, 1350,
+        l("Karyawan meminta cuti tahunan 28 sampai 29 Desember, dan asisten menampilkan kartu Perlu konfirmasi Anda dengan tombol Konfirmasi dan Batal", "An employee asks for annual leave on 28 to 29 December, and the assistant shows a confirmation card with Confirm and Cancel buttons"),
+        l("Pengajuan cuti menunggu tombol Konfirmasi", "A leave request waits for the Confirm button")),
+      shot("/projects/odoo-hr-agent/kebijakan.png", 2160, 1350,
+        l("Asisten menjawab bahwa cuti menikah 3 hari kerja dan tidak memotong cuti tahunan, dengan sumber Pasal 4 Peraturan Cuti", "The assistant answers that marriage leave is 3 working days and does not reduce annual leave, citing Article 4 of the leave policy"),
+        l("Jawaban kebijakan dengan pasal sumbernya", "A policy answer with its source clause")),
+      shot("/projects/odoo-hr-agent/ditolak.png", 2160, 1350,
+        l("Karyawan menanyakan gaji Andi Pratama, dan asisten menjawab bahwa data gaji perorangan tidak tersedia", "An employee asks for Andi Pratama's salary, and the assistant replies that individual salary data is not available"),
+        l("Gaji orang lain tidak bisa dibaca karyawan", "An employee cannot read someone else's salary")),
+      shot("/projects/odoo-hr-agent/analitik.png", 2160, 1350,
+        l("HR Manager menanyakan total hari cuti per departemen, dan asisten menampilkan daftar, grafik batang, dan tombol Lihat SQL", "The HR Manager asks for total leave days per department, and the assistant shows a list, a bar chart, and a View SQL button"),
+        l("Text-to-SQL khusus Tim HR, lengkap dengan grafik", "Text-to-SQL for the HR team, with a chart")),
+    ],
+    note: l(
+      "Semua data adalah data fiktif PT Nusantara Digital Solusi. Screenshot diambil dengan model Gemini. Panggilan LLM masih terjadi di dalam request Odoo, jadi untuk banyak user perlu dipindah ke antrean job.",
+      "All data belongs to the fictional PT Nusantara Digital Solusi. Screenshots were taken with the Gemini model. LLM calls still happen inside the Odoo request, so many users would need them moved to a job queue.",
+    ),
+  },
+
   "hybrid-rag-hr-assistant": {
     overview: [
       l(
