@@ -11,10 +11,7 @@ import { ease } from "./Reveal";
 import { SectionHead } from "./SectionHead";
 import { TechChips } from "./TechChips";
 
-// The thesis, ApplyTrack, and RABmate are the largest systems, so they get the full row; the rest pair up.
-const FEATURED = new Set(["rice-harvest", "applytrack", "rabmate"]);
-
-function ProjectCard({ project, index, wide }: { project: Project; index: number; wide: boolean }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   const { dict } = useContent();
   const lang = useLang();
   const detailHref = `/${lang}/projects/${project.slug}`;
@@ -28,19 +25,11 @@ function ProjectCard({ project, index, wide }: { project: Project; index: number
       viewport={{ once: true, margin: "-8% 0px" }}
       transition={{ duration: 0.6, ease }}
       data-liquid="card"
-      className={`grid grid-cols-1 gap-6 rounded-[2rem] border border-line bg-surface p-4 sm:p-6 ${
-        wide ? "md:col-span-2 lg:grid-cols-12 lg:gap-8" : ""
-      }`}
+      className="grid grid-cols-1 gap-6 rounded-[2rem] border border-line bg-surface p-4 sm:p-6"
     >
-      <div
-        className={
-          wide ? `lg:order-2 lg:col-span-7 ${project.visual.kind === "image" && project.visual.extras ? "" : "lg:self-start"}` : undefined
-        }
-      >
-        <ProjectVisual project={project} withExtras={wide} />
-      </div>
+      <ProjectVisual project={project} />
 
-      <div className={`flex flex-col px-1 pb-1 sm:px-2 ${wide ? "lg:order-1 lg:col-span-5 lg:py-2" : ""}`}>
+      <div className="flex flex-col px-1 pb-1 sm:px-2">
         <div className="flex items-center justify-between gap-4 text-sm text-muted">
           <span>
             {project.kicker} · {project.year}
@@ -48,7 +37,7 @@ function ProjectCard({ project, index, wide }: { project: Project; index: number
           <span className="font-bold tabular-nums">{String(index + 1).padStart(2, "0")}</span>
         </div>
 
-        <h3 className={`mt-3 font-medium tracking-[-0.035em] ${wide ? "text-3xl" : "text-2xl"}`}>{project.title}</h3>
+        <h3 className="mt-3 text-2xl font-medium tracking-[-0.035em]">{project.title}</h3>
         <p className="mt-3 leading-relaxed text-fg-2">{project.summary}</p>
 
         {project.facts && (
@@ -107,10 +96,6 @@ export function Work() {
   const list = filter === "all" ? projects : projects.filter((p) => p.tracks.includes(filter));
   const filters: ("all" | Track)[] = ["all", "software", "ai", "skill"];
 
-  // A lone half-width card would leave a hole in the grid, so an odd one out takes the full row.
-  const regular = list.filter((p) => !FEATURED.has(p.slug));
-  const loneSlug = regular.length % 2 === 1 ? regular[regular.length - 1].slug : null;
-
   return (
     <section id="karya" className="scroll-mt-24 px-page py-16 md:py-24">
       <SectionHead eyebrow={dict.work.eyebrow} title={dict.work.title}>
@@ -143,7 +128,7 @@ export function Work() {
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {list.map((p, i) => (
-            <ProjectCard key={p.slug} project={p} index={i} wide={FEATURED.has(p.slug) || p.slug === loneSlug} />
+            <ProjectCard key={p.slug} project={p} index={i} />
           ))}
         </AnimatePresence>
       </div>

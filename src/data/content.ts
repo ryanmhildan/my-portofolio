@@ -77,7 +77,6 @@ const projectSource: ProjectSource[] = [
       { label: "rice-harvest-web", href: gh("rice-harvest-web"), short: "Web" },
       { label: "rice_classification_api", href: gh("rice_classification_api"), short: "API" },
     ],
-    live: "https://rice-harvest-web.vercel.app",
     visual: {
       kind: "image",
       src: "/projects/rice/web-banner.jpg",
@@ -188,6 +187,53 @@ const projectSource: ProjectSource[] = [
       ),
       width: 800,
       height: 512,
+    },
+  },
+  {
+    slug: "koperasi-pos",
+    title: l("Koperasi POS", "Koperasi POS"),
+    kicker: l("Magang, PT. Sinar Mulia Plasindo Lestari", "Internship, PT. Sinar Mulia Plasindo Lestari"),
+    year: "2025–2026",
+    tracks: ["software"],
+    summary: l(
+      "Satu sistem untuk kasir, gudang, dan keuangan koperasi. Dibangun bersama tim selama magang tiga bulan, lalu saya lanjutkan sendiri sampai bisa dicoba online dengan akun demo Admin, Kasir, dan Anggota.",
+      "One system for the till, the stockroom, and a cooperative's finances. Built with a team during a three-month internship, then I kept building it alone until anyone could try it online with Admin, Cashier, and Member demo accounts.",
+    ),
+    points: [
+      l(
+        "Kasir dengan shift per lokasi, diskon, bayar tunai atau lewat wallet anggota, struk thermal, dan pintasan keyboard F1–F9. Harga dibaca ulang dari database saat checkout.",
+        "A point of sale with per-location shifts, discounts, cash or member-wallet payment, thermal receipts, and F1–F9 keyboard shortcuts. Prices are read again from the database at checkout.",
+      ),
+      l(
+        "Simpanan pokok, wajib, dan sukarela yang disetujui admin setelah uang diterima, pinjaman dan angsuran, daftar tunggakan dengan pengingat WhatsApp, dan kalkulator SHU per anggota.",
+        "Principal, mandatory, and voluntary savings approved by an admin once the money arrives, loans and installments, an overdue list with WhatsApp reminders, and a per-member SHU (surplus share) calculator.",
+      ),
+      l(
+        "Inventori dengan stok per lokasi, penerimaan barang (GRN), dan stock opname yang mencatat alasan serta nilai setiap selisih.",
+        "Inventory with stock per location, goods received notes (GRN), and stock counts that record the reason and value of every difference.",
+      ),
+      l(
+        "Laporan penjualan dengan ekspor CSV, dan jejak audit untuk login, data master, peran, persetujuan, dan perpindahan uang yang hanya bisa ditambah.",
+        "Sales reports with CSV export, and an append-only audit trail for logins, master data, roles, approvals, and money moves.",
+      ),
+    ],
+    stack: ["Laravel 11", "Livewire 3", "PostgreSQL", "Tailwind CSS", "Spatie Permission", "Bavix Wallet", "PHPUnit"],
+    facts: [
+      { value: "116", label: l("test lulus", "passing tests") },
+      { value: "3", label: l("peran akses", "access roles") },
+      { value: "F1–F9", label: l("pintasan kasir", "cashier shortcuts") },
+    ],
+    repos: [{ label: "koperasi-pos", href: gh("koperasi-pos") }],
+    live: "https://koperasi-pos-beige.vercel.app",
+    visual: {
+      kind: "image",
+      src: "/projects/koperasi/pos-kasir.png",
+      alt: l(
+        "Layar kasir Koperasi POS dengan keranjang berdiskon, total, dan grid produk kantin",
+        "Koperasi POS cashier screen with a discounted cart, the total, and a grid of canteen products",
+      ),
+      width: 1440,
+      height: 900,
     },
   },
   {
@@ -372,53 +418,6 @@ const projectSource: ProjectSource[] = [
       ),
       width: 2160,
       height: 1350,
-    },
-  },
-  {
-    slug: "koperasi-pos",
-    title: l("Koperasi POS", "Koperasi POS"),
-    kicker: l("Magang, PT. Sinar Mulia Plasindo Lestari", "Internship, PT. Sinar Mulia Plasindo Lestari"),
-    year: "2025–2026",
-    tracks: ["software"],
-    summary: l(
-      "Satu sistem untuk kasir, gudang, dan keuangan koperasi. Dibangun bersama tim selama magang tiga bulan, lalu saya lanjutkan sendiri sampai bisa dicoba online dengan akun demo Admin, Kasir, dan Anggota.",
-      "One system for the till, the stockroom, and a cooperative's finances. Built with a team during a three-month internship, then I kept building it alone until anyone could try it online with Admin, Cashier, and Member demo accounts.",
-    ),
-    points: [
-      l(
-        "Kasir dengan shift per lokasi, diskon, bayar tunai atau lewat wallet anggota, struk thermal, dan pintasan keyboard F1–F9. Harga dibaca ulang dari database saat checkout.",
-        "A point of sale with per-location shifts, discounts, cash or member-wallet payment, thermal receipts, and F1–F9 keyboard shortcuts. Prices are read again from the database at checkout.",
-      ),
-      l(
-        "Simpanan pokok, wajib, dan sukarela yang disetujui admin setelah uang diterima, pinjaman dan angsuran, daftar tunggakan dengan pengingat WhatsApp, dan kalkulator SHU per anggota.",
-        "Principal, mandatory, and voluntary savings approved by an admin once the money arrives, loans and installments, an overdue list with WhatsApp reminders, and a per-member SHU (surplus share) calculator.",
-      ),
-      l(
-        "Inventori dengan stok per lokasi, penerimaan barang (GRN), dan stock opname yang mencatat alasan serta nilai setiap selisih.",
-        "Inventory with stock per location, goods received notes (GRN), and stock counts that record the reason and value of every difference.",
-      ),
-      l(
-        "Laporan penjualan dengan ekspor CSV, dan jejak audit untuk login, data master, peran, persetujuan, dan perpindahan uang yang hanya bisa ditambah.",
-        "Sales reports with CSV export, and an append-only audit trail for logins, master data, roles, approvals, and money moves.",
-      ),
-    ],
-    stack: ["Laravel 11", "Livewire 3", "PostgreSQL", "Tailwind CSS", "Spatie Permission", "Bavix Wallet", "PHPUnit"],
-    facts: [
-      { value: "116", label: l("test lulus", "passing tests") },
-      { value: "3", label: l("peran akses", "access roles") },
-      { value: "F1–F9", label: l("pintasan kasir", "cashier shortcuts") },
-    ],
-    repos: [{ label: "koperasi-pos", href: gh("koperasi-pos") }],
-    live: "https://koperasi-pos-beige.vercel.app",
-    visual: {
-      kind: "image",
-      src: "/projects/koperasi/pos-kasir.png",
-      alt: l(
-        "Layar kasir Koperasi POS dengan keranjang berdiskon, total, dan grid produk kantin",
-        "Koperasi POS cashier screen with a discounted cart, the total, and a grid of canteen products",
-      ),
-      width: 1440,
-      height: 900,
     },
   },
   {
