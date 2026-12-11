@@ -237,6 +237,56 @@ const projectSource: ProjectSource[] = [
     },
   },
   {
+    slug: "mugen",
+    title: l("Mugen", "Mugen"),
+    kicker: l("Produk pribadi", "Personal product"),
+    year: "2026",
+    tracks: ["software", "ai"],
+    summary: l(
+      "Satu aplikasi desktop untuk semua agen coding: Claude Code, Antigravity, Codex, OpenCode, dan Kiro dalam satu antarmuka. Riset dengan Gemini, tinjau rencananya, lalu biarkan Claude atau Codex mengerjakannya di thread yang sama. Open source (MIT), untuk Windows dan Linux.",
+      "One desktop app for every coding agent: Claude Code, Antigravity, Codex, OpenCode, and Kiro in one interface. Research with Gemini, review the plan, then let Claude or Codex build it in the same thread. Open source (MIT), for Windows and Linux.",
+    ),
+    points: [
+      l(
+        "Setiap agen berjalan lewat CLI resminya dan login milik pengguna sendiri, jadi Mugen tidak pernah melihat token atau kata sandi. Adapter mengubah Agent SDK, ACP, dan JSON-RPC menjadi satu format event bersama.",
+        "Each agent runs through its official CLI and the user's own sign-in, so Mugen never sees a token or a password. Adapters turn the Agent SDK, ACP, and JSON-RPC into one shared event format.",
+      ),
+      l(
+        "Ganti model di tengah thread, dan agen baru menerima percakapan sejauh ini sebagai konteks. Alur Research → Review → Execute memakai satu model untuk riset dan model lain untuk membangun.",
+        "Switch models mid-thread, and the new agent gets the conversation so far as context. The Research → Review → Execute flow uses one model to research and another to build.",
+      ),
+      l(
+        "Git bawaan: diff per file, commit satu tombol, dan worktree serta branch per thread supaya beberapa agen bisa mengubah repo yang sama tanpa saling menimpa.",
+        "Built-in git: per-file diffs, one-button commits, and a worktree and branch per thread so several agents can change the same repo without overwriting each other.",
+      ),
+      l(
+        "Website terpisah (mugen-web) dengan Next.js 15: halaman unduhan yang mengenali OS, dokumentasi, dan versi rilis yang diambil dari GitHub API.",
+        "A separate website (mugen-web) in Next.js 15: a download page that detects the OS, documentation, and release versions fetched from the GitHub API.",
+      ),
+    ],
+    stack: ["TypeScript", "React", "Vite", "Node.js", "Electron", "SQLite", "WebSocket", "Next.js 15", "Tailwind CSS"],
+    facts: [
+      { value: "7", label: l("agen coding", "coding agents") },
+      { value: "3", label: l("protokol agen", "agent protocols") },
+      { value: "2", label: l("sistem operasi", "operating systems") },
+    ],
+    repos: [
+      { label: "mugen", href: gh("mugen"), short: "App" },
+      { label: "mugen-web", href: gh("mugen-web"), short: "Web" },
+    ],
+    live: "https://mugen-web.vercel.app",
+    visual: {
+      kind: "image",
+      src: "/projects/mugen/website.png",
+      alt: l(
+        "Website Mugen: judul One desktop for your coding agents, tombol Download for Windows dan Browse source, dan logo para agen",
+        "The Mugen website: the One desktop for your coding agents headline, Download for Windows and Browse source buttons, and the agents' logos",
+      ),
+      width: 2160,
+      height: 1350,
+    },
+  },
+  {
     slug: "odoo-hr-agent",
     title: l("Odoo HR Agent", "Odoo HR Agent"),
     kicker: l("Proyek belajar", "Learning project"),

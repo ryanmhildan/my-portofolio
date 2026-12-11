@@ -152,6 +152,78 @@ export const details: Record<string, DetailSource> = {
     ],
   },
 
+  mugen: {
+    overview: [
+      l(
+        "Mugen menjalankan agen coding yang sudah terpasang di komputer pengguna dan memberinya satu antarmuka cepat. Tidak ada login sendiri dan tidak ada yang dijual ulang: Mugen memakai langganan yang sudah dimiliki pengguna.",
+        "Mugen runs the coding agents already installed on the user's machine and gives them one fast interface. It has no login of its own and resells nothing: it uses the subscriptions the user already has.",
+      ),
+      l(
+        "Proyek ini terdiri dari dua repo. mugen berisi server Node, UI React, dan aplikasi Electron. mugen-web berisi website, halaman unduhan, dan dokumentasinya.",
+        "The project is two repos. mugen holds the Node server, the React UI, and the Electron app. mugen-web holds the website, the download page, and the docs.",
+      ),
+    ],
+    sections: [
+      {
+        title: l("Satu antarmuka, banyak agen", "One interface, many agents"),
+        items: [
+          l("Claude lewat Agent SDK, Codex lewat JSON-RPC di codex app-server, serta Antigravity, OpenCode, Kiro, Grok Build, dan Muse Code lewat satu adapter ACP bersama. Grok Build dan Muse Code masih eksperimental.", "Claude through the Agent SDK, Codex through JSON-RPC on codex app-server, and Antigravity, OpenCode, Kiro, Grok Build, and Muse Code through one shared ACP adapter. Grok Build and Muse Code are still experimental."),
+          l("UI dan database tidak bergantung pada agen tertentu. Pesan, tool call, diff, dan jawaban izin memakai satu format event.", "The UI and the database never depend on a specific agent. Messages, tool calls, diffs, and permission answers share one event format."),
+          l("Sesi Claude Code bisa diimpor dan dilanjutkan sebagai branch, tanpa mengubah sesi aslinya.", "Claude Code sessions can be imported and continued as a branch, without changing the original session."),
+        ],
+      },
+      {
+        title: l("Kendali tetap di pengguna", "The user stays in control"),
+        items: [
+          l("Empat tingkat akses: Plan only, Ask first, Accept edits, dan Full access. Di Ask first, setiap edit dan perintah menunggu persetujuan.", "Four access levels: Plan only, Ask first, Accept edits, and Full access. In Ask first, every edit and command waits for approval."),
+          l("Commit satu tombol, tapi push tetap dilakukan pengguna sendiri.", "One-button commits, but pushing stays with the user."),
+          l("Server hanya mendengarkan di 127.0.0.1 dan hanya menerima WebSocket dari halaman lokal.", "The server listens on 127.0.0.1 only and accepts WebSocket connections from local pages only."),
+        ],
+      },
+      {
+        title: l("Dipakai seharian", "Made for all-day use"),
+        items: [
+          l("Panel samping dengan tab: perubahan thread, file dengan syntax highlighting, terminal sungguhan, dan browser untuk aplikasi yang sedang dibangun agen.", "A side panel with tabs: the thread's changes, files with syntax highlighting, real terminals, and browsers for the app the agent is building."),
+          l("Tempel screenshot untuk semua agen, ketik @ untuk menyebut file, dan / untuk perintah Mugen serta perintah dan skill Claude Code.", "Paste screenshots for every agent, type @ to mention a file, and / for Mugen's commands and Claude Code's commands and skills."),
+          l("Dua gaya (Winter dengan salju di kolom chat, dan Night), tema gelap atau terang, warna aksen, dan notifikasi desktop.", "Two styles (Winter, with snow on the chat bar, and Night), dark or light theme, accent colors, and desktop notifications."),
+        ],
+      },
+      {
+        title: l("Rilis dan website", "Releases and website"),
+        items: [
+          l("Installer Windows, .deb, dan AppImage dibuat GitHub Actions. Installer Windows dan AppImage memperbarui dirinya sendiri.", "The Windows installer, .deb, and AppImage are built by GitHub Actions. The Windows installer and the AppImage update themselves."),
+          l("Typecheck dan test berjalan di Windows dan Linux untuk setiap push.", "Typecheck and tests run on Windows and Linux for every push."),
+          l("Website mengambil versi rilis dan link installer dari GitHub API dengan cache satu jam, dan memakai data rilis terakhir saat API tidak bisa dihubungi.", "The website fetches release versions and installer links from the GitHub API with a one-hour cache, and falls back to the last known release when the API is unreachable."),
+        ],
+      },
+    ],
+    gallery: [
+      shot("/projects/mugen/review.png", 1440, 900,
+        l("Ringkasan riset dan rencana implementasi dari Gemini, dengan kartu Plan ready for review dan tombol Execute with Sonnet 5.5", "A research summary and implementation plan from Gemini, with a Plan ready for review card and an Execute with Sonnet 5.5 button"),
+        l("Rencana ditinjau dulu sebelum model lain membangunnya", "The plan is reviewed before another model builds it")),
+      shot("/projects/mugen/models.png", 1440, 900,
+        l("Pemilih model dengan model Claude dan tingkat reasoning dari Low sampai Max", "The model picker with Claude models and reasoning levels from Low to Max"),
+        l("Semua model dan tingkat reasoning dalam satu pemilih", "Every model and reasoning level in one picker")),
+      shot("/projects/mugen/changes.png", 1440, 900,
+        l("Panel Changes di branch master dengan diff hello.txt dan kolom pesan commit", "The Changes panel on the master branch with a hello.txt diff and a commit message field"),
+        l("Status git dan diff per file", "Git status and per-file diffs")),
+      shot("/projects/mugen/commands.png", 1440, 900,
+        l("Menu / berisi perintah Mugen seperti /new dan /plan, serta perintah dan skill Claude Code", "The / menu with Mugen commands such as /new and /plan, plus Claude Code commands and skills"),
+        l("Ketik / untuk perintah Mugen dan Claude Code", "Type / for Mugen and Claude Code commands")),
+      shot("/projects/mugen/light.png", 1440, 900,
+        l("Thread dalam tema terang: perintah git init diblokir, lalu thread diserahkan ke Gemini 4 Carbon dari Claude Opus 5.5", "A thread in the light theme: a git init command is blocked, then the thread is handed over to Gemini 4 Carbon from Claude Opus 5.5"),
+        l("Pergantian agen di tengah thread, tema terang", "Switching agents mid-thread, light theme")),
+      shot("/projects/mugen/start.png", 1440, 900,
+        l("Mugen saat dibuka: daftar thread di kiri, sapaan Welcome back di tengah, dan kolom chat dengan pilihan folder, Research → Execute, dan model Opus 5.5", "Mugen on start: threads on the left, a Welcome back greeting in the middle, and the chat box with the folder, Research → Execute, and the Opus 5.5 model"),
+        l("Thread baru, siap untuk folder proyek", "A new thread, ready for a project folder")),
+    ],
+    links: [{ label: l("Unduh rilis", "Download release"), href: "https://github.com/ryanmhildan/mugen/releases/latest" }],
+    note: l(
+      "Belum ada build macOS. Mugen adalah proyek independen dan tidak berafiliasi dengan Anthropic, Google, OpenAI, atau penyedia agen lainnya.",
+      "There is no macOS build yet. Mugen is an independent project and is not affiliated with Anthropic, Google, OpenAI, or the other agent providers.",
+    ),
+  },
+
   "odoo-hr-agent": {
     overview: [
       l(
