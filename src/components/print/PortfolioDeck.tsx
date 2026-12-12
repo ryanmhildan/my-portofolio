@@ -50,7 +50,7 @@ figcaption { font-size: 13px; color: #48453a; }
 const copy = {
   id: {
     deck: "Portofolio",
-    role: "Software engineer,",
+    role: "Fullstack developer,",
     roleAccent: "sedang mendalami AI.",
     about: "Tentang",
     experience: "Pengalaman",
@@ -64,7 +64,7 @@ const copy = {
   },
   en: {
     deck: "Portfolio",
-    role: "Software engineer,",
+    role: "Fullstack developer,",
     roleAccent: "growing into AI.",
     about: "About",
     experience: "Experience",

@@ -703,7 +703,7 @@ const skillSource = [
 const ui = {
   id: {
     metaDescription:
-      "Software engineer dari Bandung yang sedang mendalami AI. Aplikasi web fullstack, pengolahan citra, dan aplikasi LLM yang menjawab dari dokumen dan database.",
+      "Fullstack developer dari Bandung yang sedang mendalami AI. Aplikasi web dengan Laravel dan Next.js, pengolahan citra, dan aplikasi LLM yang menjawab dari dokumen dan database.",
     skip: "Lewati ke konten",
     nav: { home: "Beranda", work: "Karya", experience: "Pengalaman", about: "Tentang", contact: "Kontak" },
     navLabel: "Navigasi utama",
@@ -713,10 +713,10 @@ const ui = {
     themeToDark: "Ganti ke tema gelap",
     hero: {
       name: "Ryan M Hildan.",
-      role: ["Software engineer,", " ", "sedang mendalami AI", "."],
+      role: ["Fullstack developer,", " ", "sedang mendalami AI", "."],
       intro:
         "Nama lengkap saya Ryan Muhammad Hildan, lulusan Teknik Informatika UNIKOM. Saya membangun aplikasi web fullstack dengan Laravel dan Next.js, dan sistem pengolahan citra dengan OpenCV dan FastAPI. Sekarang saya sedang belajar membuat aplikasi LLM yang hasilnya bisa diukur, seperti asisten dokumen dan tanya-jawab ke database.",
-      headline: "Ryan M Hildan.\nSoftware engineer, sedang mendalami AI.",
+      headline: "Ryan M Hildan.\nFullstack developer, sedang mendalami AI.",
       headlineAccent: "sedang mendalami AI.",
       videoPause: "Jeda video latar",
       videoPlay: "Putar video latar",
@@ -791,7 +791,7 @@ const ui = {
   },
   en: {
     metaDescription:
-      "Software engineer from Bandung, growing into AI. Fullstack web apps, image processing, and LLM apps that answer from documents and databases.",
+      "Fullstack developer from Bandung, growing into AI. Web apps with Laravel and Next.js, image processing, and LLM apps that answer from documents and databases.",
     skip: "Skip to content",
     nav: { home: "Home", work: "Work", experience: "Experience", about: "About", contact: "Contact" },
     navLabel: "Main navigation",
@@ -801,10 +801,10 @@ const ui = {
     themeToDark: "Switch to dark theme",
     hero: {
       name: "Ryan M Hildan.",
-      role: ["A software engineer,", " ", "growing into AI", "."],
+      role: ["A fullstack developer,", " ", "growing into AI", "."],
       intro:
         "My full name is Ryan Muhammad Hildan, an Informatics Engineering graduate from UNIKOM. I build fullstack web apps with Laravel and Next.js, and image processing systems with OpenCV and FastAPI. Right now I am learning to build LLM apps whose results can be measured, such as a document assistant and question answering over a database.",
-      headline: "Ryan M Hildan.\nSoftware engineer, growing into AI.",
+      headline: "Ryan M Hildan.\nFullstack developer, growing into AI.",
       headlineAccent: "growing into AI.",
       videoPause: "Pause background video",
       videoPlay: "Play background video",
