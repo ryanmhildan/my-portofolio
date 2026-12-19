@@ -108,8 +108,8 @@ export const details: Record<string, DetailSource> = {
         "Three principles run through the whole app: numbers are computed on the server, every price has a source, and the AI only assists while people make the decisions.",
       ),
       l(
-        "Setelah MVP, saya menambah kop surat per organisasi, pratinjau PDF di dalam web, mode AI lewat API, dan tampilan baru dengan shadcn/ui. Dokumen yang sudah terbit tidak ikut berubah, karena PDF-nya disimpan saat terbit.",
-        "After the MVP, I added a per-organisation letterhead, an in-app PDF preview, an API mode for the AI, and a new look built with shadcn/ui. Documents already issued do not change, since their PDFs are stored when they are issued.",
+        "Setelah MVP, saya menambah kop surat per organisasi (kop gambar atau kop teks dengan logo dan garis ganda), tanda tangan dan cap perusahaan, pratinjau PDF di dalam web, mode AI lewat API, OCR lewat AI sebagai cadangan Tesseract, dan tampilan baru dengan shadcn/ui. Dokumen yang sudah terbit tidak ikut berubah, karena PDF-nya disimpan saat terbit.",
+        "After the MVP, I added per-organisation letterheads (full image or text with logo and double rule), company signatures and stamps, an in-app PDF preview, an API mode for the AI, AI OCR as a fallback to Tesseract, and a new interface built with shadcn/ui. Documents already issued do not change, since their PDFs are stored when they are issued.",
       ),
     ],
     sections: [
@@ -118,7 +118,7 @@ export const details: Record<string, DetailSource> = {
         items: [
           l("RAB: item material, jasa, upah, dan peralatan; pajak dan diskon; versi, perbandingan versi, approval; impor dan ekspor XLSX.", "Estimates: material, service, labour, and equipment items; tax and discounts; versions, version comparison, approval; XLSX import and export."),
           l("Katalog harga dengan riwayat per item, pemasok, referensi, dan verifikasi oleh approver.", "A price catalogue with per-item history, suppliers, references, and approver verification."),
-          l("Dokumen terbit dengan nomor resmi, snapshot beku, kode verifikasi di tiap halaman, kop surat unggahan sendiri, dan pratinjau PDF di dalam web (pdf.js) yang tetap jalan di ponsel.", "Issued documents with official numbers, frozen snapshots, a verification code on every page, a custom uploaded letterhead, and an in-app PDF preview (pdf.js) that also works on phones."),
+          l("Dokumen terbit dengan nomor resmi, snapshot beku, kode verifikasi di tiap halaman, kop teks dengan logo atau kop gambar, tanda tangan dan cap perusahaan (latar putih otomatis transparan, bisa dimatikan per penerbitan), serta pratinjau PDF di dalam web (pdf.js) yang tetap jalan di ponsel.", "Issued documents with official numbers, frozen snapshots, a verification code on every page, a text letterhead with logo or a full image letterhead, company signature and stamp (white background made transparent automatically, toggleable per issue), and an in-app PDF preview (pdf.js) that also works on phones."),
           l("Penawaran dengan termin, invoice per termin, dan pembayaran parsial dengan sisa tagihan.", "Quotations with payment terms, invoices per term, and partial payments with outstanding balances."),
           l("SPK dari penawaran yang diterima, dan BAST sebagian atau akhir dengan kontrol volume kumulatif.", "Work orders from accepted quotations, and partial or final handovers with cumulative volume control."),
         ],
@@ -128,7 +128,7 @@ export const details: Record<string, DetailSource> = {
         items: [
           l("Bawaannya berjalan di komputer pengguna lewat Hermes Agent dan Ollama.", "By default it runs on the user's machine through Hermes Agent and Ollama."),
           l("Mode API memakai penyedia kompatibel OpenAI (Groq, Gemini, OpenRouter) tanpa perlu GPU. Ini pilihan sadar, bukan cadangan otomatis: halaman menyebut host yang menerima data, dan tidak ada perpindahan otomatis antara dua mode.", "API mode uses an OpenAI-compatible provider (Groq, Gemini, OpenRouter) with no GPU needed. It is a deliberate choice, not an automatic fallback: the page names the host that receives the data, and there is no automatic switching between the two modes."),
-          l("Membuat draft item RAB dari deskripsi dan mengekstrak item dari berkas PDF, XLSX, atau CSV dengan rujukan halaman dan baris.", "Drafts estimate items from a description and extracts items from PDF, XLSX, or CSV files with page and row references."),
+          l("Membuat draft item RAB dari deskripsi dan mengekstrak item dari berkas PDF, XLSX, CSV, atau foto dengan rujukan halaman dan baris. Halaman scan dan foto dibaca Tesseract bila terpasang, atau oleh model API seperti Gemini sebagai cadangan OCR.", "Drafts estimate items from a description and extracts items from PDF, XLSX, CSV, or photo files with page and row references. Scanned pages and photos are read by Tesseract when installed, or by an API model such as Gemini as an OCR fallback."),
           l("Chat proyek menjawab dari data proyek dengan kutipan sumber; setiap jawaban diperiksa kode dan ditandai bila meragukan.", "Project chat answers from project data with cited sources; every answer is checked in code and flagged when doubtful."),
           l("Hanya membaca lewat tool read-only: tidak pernah mengubah RAB atau menerbitkan dokumen.", "Reads only through read-only tools: it never edits an estimate or issues a document."),
         ],
@@ -167,7 +167,7 @@ export const details: Record<string, DetailSource> = {
       {
         title: l("Satu antarmuka, banyak agen", "One interface, many agents"),
         items: [
-          l("Claude lewat Agent SDK, Codex lewat JSON-RPC di codex app-server, serta Antigravity, OpenCode, Kiro, Grok Build, dan Muse Code lewat satu adapter ACP bersama. Grok Build dan Muse Code masih eksperimental.", "Claude through the Agent SDK, Codex through JSON-RPC on codex app-server, and Antigravity, OpenCode, Kiro, Grok Build, and Muse Code through one shared ACP adapter. Grok Build and Muse Code are still experimental."),
+          l("Claude lewat Agent SDK, Codex lewat JSON-RPC di codex app-server, serta Antigravity, OpenCode (termasuk penyedia API key seperti Groq dan OpenRouter dengan tingkat reasoning per varian model), Kiro, Grok Build, dan Muse Code lewat satu adapter ACP bersama. Grok Build dan Muse Code masih eksperimental.", "Claude through the Agent SDK, Codex through JSON-RPC on codex app-server, and Antigravity, OpenCode (including API-key providers such as Groq and OpenRouter with per-variant reasoning levels), Kiro, Grok Build, and Muse Code through one shared ACP adapter. Grok Build and Muse Code are still experimental."),
           l("UI dan database tidak bergantung pada agen tertentu. Pesan, tool call, diff, dan jawaban izin memakai satu format event.", "The UI and the database never depend on a specific agent. Messages, tool calls, diffs, and permission answers share one event format."),
           l("Sesi Claude Code bisa diimpor dan dilanjutkan sebagai branch, tanpa mengubah sesi aslinya.", "Claude Code sessions can be imported and continued as a branch, without changing the original session."),
         ],
@@ -183,8 +183,9 @@ export const details: Record<string, DetailSource> = {
       {
         title: l("Dipakai seharian", "Made for all-day use"),
         items: [
-          l("Panel samping dengan tab: perubahan thread, file dengan syntax highlighting, terminal sungguhan, dan browser untuk aplikasi yang sedang dibangun agen.", "A side panel with tabs: the thread's changes, files with syntax highlighting, real terminals, and browsers for the app the agent is building."),
-          l("Tempel screenshot untuk semua agen, ketik @ untuk menyebut file, dan / untuk perintah Mugen serta perintah dan skill Claude Code.", "Paste screenshots for every agent, type @ to mention a file, and / for Mugen's commands and Claude Code's commands and skills."),
+          l("Panel samping bertab yang urutannya bisa digeser: perubahan thread, tab diff per file, tab Files dengan syntax highlighting, terminal sungguhan yang tetap hidup saat pindah thread, dan tab browser untuk aplikasi yang sedang dibangun agen.", "A reorderable tabbed side panel: the thread's changes, per-file diff tabs, a Files tab with syntax highlighting, real terminals that keep running across thread switches, and browser tabs for the app the agent is building."),
+          l("Di tab Files: cari isi file dengan Ctrl+Shift+F (melewati binary dan git-ignored), edit dan simpan file dengan cek perubahan di disk, buat/ubah nama (F2)/hapus file dan folder ke Recycle Bin/Trash, serta draf yang belum disimpan tetap bertahan saat reload atau restart.", "In the Files tab: search inside files with Ctrl+Shift+F (skipping binary and git-ignored files), edit and save files with on-disk conflict checks, add, rename (F2), or delete files and folders to the Recycle Bin or Trash, and keep unsaved drafts across reloads and restarts."),
+          l("Klik path file di chat atau Review untuk langsung membukanya di Files, tempel screenshot untuk semua agen, ketik @ untuk menyebut file, dan / untuk perintah Mugen serta perintah dan skill Claude Code.", "Click a file path in chat or Review to open it in Files, paste screenshots for every agent, type @ to mention a file, and / for Mugen's commands and Claude Code's commands and skills."),
           l("Dua gaya (Winter dengan salju di kolom chat, dan Night), tema gelap atau terang, warna aksen, dan notifikasi desktop.", "Two styles (Winter, with snow on the chat bar, and Night), dark or light theme, accent colors, and desktop notifications."),
         ],
       },
@@ -526,12 +527,12 @@ export const details: Record<string, DetailSource> = {
   applytrack: {
     overview: [
       l(
-        "ApplyTrack menggantikan spreadsheet lamaran kerja. Setiap lamaran menjadi kartu di board Kanban, setiap perubahan tercatat otomatis di timeline, dan dashboard menunjukkan berapa lamaran yang dibalas, berapa yang lanjut ke interview, dan mana yang perlu di-follow-up.",
-        "ApplyTrack replaces the job application spreadsheet. Each application becomes a card on a Kanban board, each change is logged in a timeline, and the dashboard shows how many applications got a reply, how many reached an interview, and which ones need a follow-up.",
+        "Atra (sebelumnya ApplyTrack) menggantikan spreadsheet lamaran kerja. Setiap lamaran menjadi kartu di board Kanban, setiap perubahan tercatat otomatis di timeline, dashboard menunjukkan berapa lamaran yang dibalas, berapa yang lanjut ke interview, dan mana yang perlu di-follow-up, sementara Google Gemini menulis draf surat lamaran dari CV yang dipilih dan deskripsi lowongan.",
+        "Atra (formerly ApplyTrack) replaces the job application spreadsheet. Each application becomes a card on a Kanban board, each change is logged in a timeline, the dashboard shows how many applications got a reply, how many reached an interview, and which ones need a follow-up, while Google Gemini drafts cover letters from the chosen CV and the job description.",
       ),
       l(
-        "Logika bisnisnya ada di modul murni yang tidak mengimpor Next.js maupun Prisma, jadi bisa dites langsung. Semua mutasi data lewat Server Actions, dan setiap input diparse dengan Zod di server.",
-        "The business logic lives in pure modules that import neither Next.js nor Prisma, so they can be tested directly. Every data change goes through Server Actions, and every input is parsed with Zod on the server.",
+        "Logika bisnisnya ada di modul murni yang tidak mengimpor Next.js maupun Prisma, jadi bisa dites langsung. Semua mutasi data lewat Server Actions, setiap input diparse dengan Zod di server, dan landing page menyediakan akun demo publik (demo@applytrack.dev) berisi 23 lamaran dan 2 versi CV.",
+        "The business logic lives in pure modules that import neither Next.js nor Prisma, so they can be tested directly. Every data change goes through Server Actions, every input is parsed with Zod on the server, and the landing page offers a public demo account (demo@applytrack.dev) with 23 applications and 2 CV versions.",
       ),
     ],
     sections: [
@@ -540,8 +541,9 @@ export const details: Record<string, DetailSource> = {
         items: [
           l("Board Kanban lima kolom: Wishlist, Applied, Interview, Offer, Rejected. Bila server gagal, kartu kembali ke posisi semula.", "A five-column Kanban board: Wishlist, Applied, Interview, Offer, Rejected. If the server fails, the card goes back where it was."),
           l("Di ponsel, kolom diganti tab status, dan kartu dipindah lewat tombol atau bottom sheet karena drag and drop tidak berjalan di layar sentuh.", "On a phone the columns become status tabs, and cards move through a button or a bottom sheet, since drag and drop does not work on touch screens."),
-          l("Impor dari link LinkedIn, Glints, Kalibrr, dan job board lain. JobStreet tidak bisa dibaca dari link, jadi teks halamannya cukup disalin-tempel dan dibaca di browser.", "Import from LinkedIn, Glints, Kalibrr, and other job board links. JobStreet cannot be read from a link, so its page text is pasted in and parsed in the browser."),
-          l("Bookmarklet opsional untuk situs yang memblokir impor dari server: membaca halaman yang sedang dibuka, lalu membuka form lamaran yang sudah terisi.", "An optional bookmarklet for sites that block server-side import: it reads the open page, then opens a pre-filled application form."),
+          l("Impor dari link LinkedIn, Glints, Kalibrr, dan job board lain, lengkap dengan deskripsi lowongan dari halamannya. JobStreet tidak bisa dibaca dari link, jadi teks halamannya cukup disalin-tempel dan dibaca di browser.", "Import from LinkedIn, Glints, Kalibrr, and other job board links, including the job description from the page. JobStreet cannot be read from a link, so its page text is pasted in and parsed in the browser."),
+          l("Bookmarklet opsional Simpan ke Atra untuk situs yang memblokir impor dari server: membaca halaman yang sedang dibuka, lalu membuka form lamaran yang sudah terisi.", "An optional Save to Atra bookmarklet for sites that block server-side import: it reads the open page, then opens a pre-filled application form."),
+          l("Detail lamaran dibagi tiga tab (Aktivitas, Detail, Surat lamaran) yang tetap bekerja tanpa JavaScript dan mempertahankan isian yang belum disimpan saat berpindah tab.", "Application details are split into three tabs (Activity, Details, Cover letter) that work without JavaScript and preserve unsaved inputs when switching tabs."),
           l("CV dalam PDF (maks. 2 MB) dipilih per lamaran. Hanya file berawalan %PDF- yang diterima, dan unduhannya dikirim dengan CSP sandbox.", "CVs as PDFs (up to 2 MB) are picked per application. Only files starting with %PDF- are accepted, and downloads are served with a sandbox CSP."),
           l("Impor CSV dari Excel atau Google Sheets dengan pratinjau sebelum disimpan. Kolom, status, tanggal (termasuk serial Excel), dan gaji seperti 15-22 jt dikenali dalam bahasa Indonesia atau Inggris. Ekspornya bisa diimpor kembali, dan sel yang diawali =, +, -, atau @ dinetralkan.", "CSV import from Excel or Google Sheets with a preview before saving. Columns, statuses, dates (Excel serials included), and salaries like 15-22 jt are recognised in Indonesian or English. The export imports back cleanly, and cells starting with =, +, -, or @ are neutralised."),
           l("Kalender interview bulanan. Setiap interview bisa ditambahkan ke Google Calendar atau diunduh sebagai file .ics.", "A monthly interview calendar. Each interview can be added to Google Calendar or downloaded as an .ics file."),
@@ -550,11 +552,12 @@ export const details: Record<string, DetailSource> = {
         ],
       },
       {
-        title: l("JobFinder dan analisis CV", "JobFinder and CV analysis"),
+        title: l("Surat lamaran AI, analisis CV, dan JobFinder", "AI cover letters, CV analysis, and JobFinder"),
         items: [
-          l("JobFinder menyaring lowongan per kata kunci, 38 provinsi, jenis pekerjaan, gaji, level, dan platform, lalu memberi skor kecocokan skill terhadap CV yang dipilih. Lowongan bisa disimpan ke board dengan satu klik.", "JobFinder filters listings by keyword, 38 provinces, job type, salary, level, and platform, then scores each against the skills in the chosen CV. A listing goes to the board in one click."),
-          l("Analisis CV membaca skill, ringkasan, dan posisi yang cocok dari PDF, dan hanya berjalan setelah pengguna menyetujui pemrosesan. Email dan nomor HP disensor dulu. Bila API key Gemini diisi, teks yang sudah disensor dikirim ke Gemini; tanpa itu, skill dicocokkan secara lokal.", "CV analysis reads skills, a summary, and matching roles from the PDF, and only runs after the user agrees to processing. Emails and phone numbers are masked first. With a Gemini API key set, the masked text goes to Gemini; without one, skills are matched locally."),
+          l("Surat lamaran dengan Google Gemini di tab Surat lamaran (Free 3 surat per bulan WIB, Plus dan Pro tanpa batas bulanan, batas 15 surat/jam per akun). Gemini menulis draf 250–350 kata dalam bahasa Indonesia atau Inggris dari CV yang dipilih dan deskripsi lowongan tanpa mengarang fakta. Jatah Free diambil secara atomik dan dikembalikan bila Gemini gagal, CV baru bisa diunggah langsung dari tab ini, dan hasil surat bisa diedit, disalin, atau diunduh sebagai .txt.", "AI cover letters with Google Gemini in the Cover letter tab (3 per calendar month WIB on Free, unlimited on Plus and Pro, capped at 15 per hour per account). Gemini writes a 250–350 word draft in Indonesian or English from the chosen CV and job description without inventing facts. The Free quota is claimed atomically and refunded if Gemini fails, new CVs can be uploaded right from the tab, and the letter can be edited, copied, or downloaded as .txt."),
+          l("Analisis CV membaca teks PDF dengan PDF.js (lewat unpdf), sehingga PDF terkompresi dari Word, Google Docs, atau Canva ikut terbaca, sedangkan hasil scan gambar diberi tahu apa adanya tanpa skill tebakan. Hasil analisis disimpan di database, email dan nomor HP disensor dulu, dan hanya berjalan setelah persetujuan pengguna.", "CV analysis reads PDF text with PDF.js (via unpdf), handling compressed PDFs from Word, Google Docs, or Canva while telling the user honestly when a scanned PDF has no text instead of guessing skills. Results are stored in the database, emails and phone numbers are masked first, and it runs only after user consent."),
           l("Halaman CV membandingkan setiap versi CV: interview rate, response rate, offer, dan median hari sampai perusahaan membalas.", "The CV page compares every CV version: interview rate, response rate, offers, and the median days until a company replies."),
+          l("JobFinder menyaring katalog lowongan contoh per kata kunci, 38 provinsi, jenis pekerjaan, gaji, level, dan platform dengan skor kecocokan skill CV, serta tautan pencarian ke job board asli. Di produksi halamannya menampilkan Segera hadir sampai lowongan asli tersedia.", "JobFinder filters a sample listing catalogue by keyword, 38 provinces, job type, salary, level, and platform with a CV skill match score and search links to real job boards. In production the page shows Coming soon until live listings are connected."),
         ],
       },
       {
@@ -562,31 +565,34 @@ export const details: Record<string, DetailSource> = {
         items: [
           l("Dashboard dibuka dengan kalender aktivitas beberapa bulan terakhir, lalu total lamaran, response rate, interview rate, jumlah offer, grafik per minggu, dan distribusi pipeline.", "The dashboard opens with an activity calendar of the last few months, then total applications, response rate, interview rate, offers, a weekly chart, and the pipeline split."),
           l("Response rate, interview rate, dan offer per job board. Sumber dengan kurang dari 5 lamaran terkirim ditandai dan tidak dibandingkan.", "Response rate, interview rate, and offers per job board. Sources with fewer than 5 sent applications are flagged and left out of the comparison."),
-          l("Pengingat email harian sekitar pukul 07.00 WIB, hanya dikirim bila ada interview atau follow-up yang jatuh tempo, dengan link berhenti langganan satu klik.", "A daily email around 07:00 WIB, sent only when an interview or follow-up is due, with a one-click unsubscribe link."),
+          l("Pengingat email harian sekitar pukul 07.00 WIB, hanya dikirim ke email terverifikasi bila ada interview atau follow-up yang jatuh tempo, dengan link berhenti langganan satu klik.", "A daily email around 07:00 WIB, sent only to verified emails when an interview or follow-up is due, with a one-click unsubscribe link."),
         ],
       },
       {
         title: l("Akun dan keamanan", "Accounts and security"),
         items: [
-          l("Email dan password (bcrypt) atau Google dengan OAuth + PKCE, memakai sesi JWT di cookie httpOnly.", "Email and password (bcrypt) or Google with OAuth + PKCE, using a JWT session in an httpOnly cookie."),
-          l("Setelah 5 login gagal, email dikunci 15 menit, ditambah batas 20 kali gagal per IP. Penghitungnya disimpan di database supaya berlaku di banyak instance.", "After 5 failed logins an email is locked for 15 minutes, with a limit of 20 failures per IP. The counters live in the database so they hold across instances."),
-          l("Cek password bocor lewat Have I Been Pwned: hanya 5 karakter awal hash SHA-1 yang dikirim.", "A breached-password check through Have I Been Pwned: only the first 5 characters of the SHA-1 hash are sent."),
-          l("Setiap token membawa versi sesi pengguna. Menaikkan versi itu membatalkan semua sesi lama tanpa tabel sesi.", "Each token carries the user's session version. Bumping it revokes every old session without a session table."),
+          l("Email dan password (bcrypt) atau Google dengan OAuth + PKCE, memakai sesi JWT di cookie httpOnly. Login Google ke email akun password yang belum diverifikasi akan menghapus password lama dan mencabut semua sesinya.", "Email and password (bcrypt) or Google with OAuth + PKCE, using a JWT session in an httpOnly cookie. Signing in with Google on an unverified password account clears the old password and revokes its sessions."),
+          l("Lupa password (link sekali pakai 30 menit, jawaban form sama untuk email terdaftar maupun tidak), verifikasi email (24 jam), dan ganti email yang baru aktif setelah link konfirmasi ke alamat baru dibuka. Database hanya menyimpan hash SHA-256 token.", "Forgot password (30-minute single-use link, identical form response whether the email exists or not), email verification (24 hours), and email change that takes effect only after confirming at the new address. The database stores only the SHA-256 hash of each token."),
+          l("Setelah 5 login gagal, email dikunci 15 menit, ditambah batas 20 kali gagal per IP, termasuk tebakan password di Pengaturan. Penghitungnya disimpan di database supaya berlaku di banyak instance.", "After 5 failed logins an email is locked for 15 minutes, with a limit of 20 failures per IP, including wrong passwords in Settings. The counters live in the database so they hold across instances."),
+          l("Cek password bocor lewat Have I Been Pwned (hanya 5 karakter awal hash SHA-1 yang dikirim) dan keluar dari semua perangkat lewat versi sesi pada token JWT.", "Breached-password checks through Have I Been Pwned (sending only the first 5 characters of the SHA-1 hash) and sign-out from every device by bumping the session version in the JWT."),
         ],
       },
       {
         title: l("Pengujian", "Testing"),
         items: [
-          l("Unit test Vitest untuk statistik, aturan follow-up, urutan kartu, validasi, token, pembatasan login, impor lowongan, pengingat, kalender aktivitas, dan filter JobFinder.", "Vitest unit tests for statistics, follow-up rules, card ordering, validation, tokens, login limits, job import, reminders, the activity calendar, and JobFinder filters."),
-          l("Test end-to-end Playwright untuk alur nyata di browser, dari daftar sampai unggah CV, masing-masing dengan akun baru yang dihapus setelahnya.", "Playwright end-to-end tests for real browser flows, from sign-up to CV upload, each with a fresh account that is deleted afterwards."),
+          l("Unit test Vitest untuk statistik, aturan follow-up, urutan kartu, validasi, token, reset/verifikasi/ganti email, pembatasan login, impor lowongan, surat lamaran AI, pengingat, kalender aktivitas, dan filter JobFinder.", "Vitest unit tests for statistics, follow-up rules, card ordering, validation, tokens, reset/verification/email change, login limits, job import, AI cover letters, reminders, the activity calendar, and JobFinder filters."),
+          l("Test end-to-end Playwright untuk alur nyata di browser, dari daftar, reset password, verifikasi dan ganti email, sampai unggah CV dan surat lamaran AI, masing-masing dengan akun baru yang dihapus setelahnya.", "Playwright end-to-end tests for real browser flows, from sign-up, password reset, email verification and change, to CV upload and AI cover letters, each with a fresh account deleted afterwards."),
           l("GitHub Actions menjalankan lint, typecheck, unit test, migrasi, build, dan test end-to-end dengan PostgreSQL 17 di setiap push ke main.", "GitHub Actions runs lint, typecheck, unit tests, migrations, build, and end-to-end tests on PostgreSQL 17 on every push to main."),
         ],
       },
     ],
     gallery: [
       shot("/projects/applytrack/dashboard.png", 1440, 1965,
-        l("Dashboard ApplyTrack: kalender aktivitas, KPI lamaran, grafik per minggu, pipeline, interview mendatang, dan pengingat follow-up", "ApplyTrack dashboard: activity calendar, application KPIs, weekly chart, pipeline, upcoming interviews, and follow-up reminders"),
+        l("Dashboard Atra: kalender aktivitas, KPI lamaran, grafik per minggu, pipeline, interview mendatang, dan pengingat follow-up", "Atra dashboard: activity calendar, application KPIs, weekly chart, pipeline, upcoming interviews, and follow-up reminders"),
         l("Dashboard: kalender aktivitas, KPI, dan follow-up yang jatuh tempo", "Dashboard: activity calendar, KPIs, and due follow-ups")),
+      shot("/projects/applytrack/cover-letter.png", 1440, 1080,
+        l("Tab Surat lamaran Atra dengan draf yang ditulis Google Gemini untuk posisi Backend Engineer, lengkap dengan tombol simpan, salin, dan unduh .txt", "Atra Cover letter tab with a draft written by Google Gemini for a Backend Engineer role, with save, copy, and download .txt buttons"),
+        l("Surat lamaran AI ditulis Gemini dari CV dan deskripsi lowongan", "AI cover letter drafted by Gemini from the CV and job ad")),
       shot("/projects/applytrack/jobs.png", 1440, 1100,
         l("JobFinder: daftar lowongan dengan filter dan skor kecocokan skill CV", "JobFinder: job listings with filters and a CV skill match score"),
         l("JobFinder: saring lowongan dan lihat kecocokan dengan CV", "JobFinder: filter listings and see how they match a CV")),
@@ -596,16 +602,16 @@ export const details: Record<string, DetailSource> = {
       shot("/projects/applytrack/board-palette.png", 1440, 900,
         l("Palet pencarian board yang terbuka setelah menekan garis miring", "Board search palette opened with the slash key"),
         l("Board Kanban dengan palet perintah", "Kanban board with the command palette")),
-      shot("/projects/applytrack/import.png", 1440, 1106,
+      shot("/projects/applytrack/import.png", 1440, 1080,
         l("Form lamaran baru yang terisi dari halaman JobStreet yang ditempel", "New application form filled in from a pasted JobStreet page"),
         l("Impor: salin-tempel halaman JobStreet, form terisi sendiri", "Import: paste a JobStreet page and the form fills itself")),
       shot("/projects/applytrack/application.png", 1440, 1080,
-        l("Detail lamaran dengan gaji, jadwal interview, dan timeline", "Application detail with salary, interview schedule, and timeline"),
-        l("Detail lamaran dengan timeline otomatis", "Application detail with an automatic timeline")),
+        l("Detail lamaran dengan tab Aktivitas, Detail, dan Surat lamaran di samping timeline", "Application detail with Activity, Details, and Cover letter tabs beside the timeline"),
+        l("Detail lamaran tiga tab dengan timeline otomatis", "Three-tab application detail with an automatic timeline")),
     ],
     note: l(
-      "Katalog JobFinder masih berupa data contoh, bukan lowongan langsung dari job board. Paket Free, Plus, dan Pro sudah punya batas masing-masing, tapi pembayarannya belum dibuat, jadi paket hanya bisa diganti di mode development.",
-      "The JobFinder catalogue is still sample data, not live listings from job boards. The Free, Plus, and Pro plans already have their own limits, but payment is not built yet, so the plan can only be changed in development mode.",
+      "Akun demo publik tersedia langsung di landing page (demo@applytrack.dev / demo1234). JobFinder masih memakai data contoh dan tampil sebagai Segera hadir di produksi sampai lowongan asli tersedia. Pembayaran paket Plus dan Pro belum dibuat, jadi paket hanya bisa diganti di mode development atau lewat skrip db:set-plan.",
+      "A public demo account is available right on the landing page (demo@applytrack.dev / demo1234). JobFinder still uses sample data and displays as Coming soon in production until live listings exist. Payment for the Plus and Pro plans is not built yet, so plans are switched in development mode or through the db:set-plan script.",
     ),
   },
 
@@ -631,6 +637,14 @@ export const details: Record<string, DetailSource> = {
         ],
       },
       {
+        title: l("Impor RAB dengan AI", "AI RAB import"),
+        items: [
+          l("Unggah foto penawaran lama, BoQ klien, atau nota toko bangunan dalam format gambar atau PDF. Google Gemini (@google/genai) membaca tabelnya menjadi kelompok pekerjaan dan item dalam JSON terstruktur sesuai skema Zod yang divalidasi ulang di server.", "Upload a photo or PDF of an old quotation, client BoQ, or hardware store receipt. Google Gemini (@google/genai) reads the table into work packages and line items as structured JSON validated against a Zod schema on the server."),
+          l("Hasil tampil sebagai pratinjau lalu masuk ke editor sebagai draf, dengan baris yang kurang yakin ditandai kuning dan cek silang otomatis terhadap jumlah yang tercetak di dokumen. Tidak ada yang tersimpan sebelum pengguna menekan Simpan RAB.", "Results appear as a preview and enter the editor as a draft, with low-confidence rows highlighted in yellow and an automatic cross-check against the printed total. Nothing is saved until the user clicks Save RAB."),
+          l("Foto diperkecil di browser sebelum diunggah, dibatasi per jam per perusahaan, dan setiap panggilan mencatat model, latensi, serta jumlah token.", "Photos are resized in the browser before upload, rate-limited per hour per company, and each call logs the model, latency, and token count."),
+        ],
+      },
+      {
         title: l("Cetak dan identitas", "Printing and identity"),
         items: [
           l("Kop utuh berupa gambar, atau kop yang disusun dari logo dan data perusahaan.", "A full letterhead image, or one built from the logo and company details."),
@@ -643,7 +657,7 @@ export const details: Record<string, DetailSource> = {
         items: [
           l("Server Actions tanpa REST API. Setiap mutasi memeriksa companyId dari sesi, dan sesi JWT disimpan di cookie httpOnly.", "Server Actions with no REST API. Every change checks the companyId from the session, and the JWT session lives in an httpOnly cookie."),
           l("Uang disimpan sebagai desimal dan dihitung di satu tempat. Gambar kop dan cap disimpan di Postgres untuk MVP, supaya deploy cukup satu database.", "Money is stored as decimals and computed in one place. Letterhead and stamp images sit in Postgres for the MVP, so a deploy needs only one database."),
-          l("Navigasi atas di desktop, bilah bawah di ponsel, target sentuh minimal 44 px, serta mode terang dan gelap tanpa kedip.", "Top navigation on desktop, a bottom bar on phones, touch targets of at least 44 px, and light and dark modes with no flash."),
+          l("Navigasi atas di desktop, bilah bawah di ponsel, target sentuh minimal 44 px, halaman Kebijakan Privasi dan Syarat Layanan, serta mode terang dan gelap tanpa kedip.", "Top navigation on desktop, a bottom bar on phones, touch targets of at least 44 px, Privacy Policy and Terms of Service pages, and light and dark modes with no flash."),
         ],
       },
     ],
@@ -668,8 +682,8 @@ export const details: Record<string, DetailSource> = {
         l("BAST A4", "A4 BAST")),
     ],
     note: l(
-      "Masih MVP. Paket langganan, undangan anggota tim, ekspor PDF di server, dan master harga satuan ada di roadmap.",
-      "Still an MVP. Subscriptions, team invites, server-side PDF export, and a unit price master list are on the roadmap.",
+      "Masih MVP. Paket langganan, undangan anggota tim, evaluasi akurasi ekstraksi AI, saran harga AHSP berbasis RAG, dan ekspor PDF di server ada di roadmap.",
+      "Still an MVP. Subscriptions, team invites, an AI extraction accuracy eval set, RAG-based unit price suggestions, and server-side PDF export are on the roadmap.",
     ),
   },
 
@@ -739,27 +753,27 @@ export const details: Record<string, DetailSource> = {
   "cartoon-3d-shorts": {
     overview: [
       l(
-        "Dua perintah di Claude Code, satu video Shorts animasi: tokoh kartun 2D di dunia 3D bergaya lukisan, narator berbahasa Indonesia, caption per kata, musik, dan efek suara. Claude yang menulis cerita, mengecek fakta, membangun adegan, memeriksa hasilnya, lalu merender.",
-        "Two commands in Claude Code, one animated Shorts video: 2D cartoon characters in a painterly 3D world, an Indonesian narrator, word-by-word captions, music, and sound effects. Claude writes the story, checks the facts, builds the scenes, reviews the result, then renders.",
+        "Empat perintah di Claude Code untuk membuat video animasi vertikal (Shorts) maupun horizontal panjang: tokoh kartun 2D di dunia 3D, narator berbahasa Indonesia, caption per kata, musik, dan efek suara. Claude menulis cerita, mengecek fakta, membangun adegan, memeriksa hasilnya, lalu merender.",
+        "Four commands in Claude Code for both vertical Shorts and long horizontal animated videos: 2D cartoon characters in a 3D world, an Indonesian narrator, word-by-word captions, music, and sound effects. Claude writes the story, checks the facts, builds the scenes, reviews the result, then renders.",
       ),
       l(
-        "Rumus ceritanya: cerita dulu, sains belakangan. Ada tokoh, ada situasi aneh, taruhannya naik, lalu di akhir terungkap mekanisme sains yang nyata.",
-        "The story formula: story first, science last. A character, an odd situation, rising stakes, and at the end a real scientific mechanism is revealed.",
+        "Rumus ceritanya: cerita dulu, sains atau akal praktis belakangan. Ada tokoh, ada situasi aneh, taruhannya naik, lalu di akhir terungkap mekanisme nyata sebagai twist. Versi bahasa Inggrisnya dikelola terpisah di repo cartoon-3d-shorts-en dengan cast Della dan Jojo.",
+        "The story formula: story first, real science or practical trick last. A character, an odd situation, rising stakes, and at the end a real mechanism lands as the twist. An English version lives in the companion repo cartoon-3d-shorts-en with the cast Della and Jojo.",
       ),
       l(
-        "Pipeline look 3D dan contoh adegan dasarnya berasal dari mromidev/claude-animated-shorts (MIT). Yang saya tulis: skill naskah dan video berbahasa Indonesia, alat suara dan audio, serta sebelas video di repo.",
-        "The 3D look pipeline and its base scene example come from mromidev/claude-animated-shorts (MIT). What I wrote: the Indonesian script and video skills, the voice and audio tools, and the eleven videos in the repo.",
+        "Pipeline look 3D toon dan contoh adegan dasarnya berasal dari mromidev/claude-animated-shorts (MIT). Yang saya tulis: skill naskah dan video pendek maupun panjang berbahasa Indonesia, gaya dunia hidup PBR (Poly Haven CC0, HDRI, tanaman dan rumah kampung prosedural), cast tetap (Mbah Sri dan Dimas), alat suara/audio, dan 17 video yang tercatat di repo.",
+        "The toon 3D look pipeline and its base scene example come from mromidev/claude-animated-shorts (MIT). What I wrote: the Indonesian short and long script/video skills, the PBR living-world look (Poly Haven CC0 assets, HDRI sky, procedural plants and kampung houses), the recurring cast (Mbah Sri and Dimas), the voice/audio tools, and the 17 videos tracked in the repo.",
       ),
     ],
     sections: [
       {
         title: l("Alur", "Pipeline"),
         items: [
-          l("/generate-naskah menulis sampai 8 opsi naskah 120–150 kata, masing-masing dengan hook, skor bisa digambar, dan minimal dua sumber. Topik yang sudah dibuat dilewati.", "/generate-naskah writes up to 8 script options of 120–150 words, each with a hook, a drawability score, and at least two sources. Topics already made are skipped."),
-          l("Angka dan tahun ditulis dengan huruf supaya narator membacanya benar.", "Numbers and years are spelled out so the narrator reads them correctly."),
-          l("Suara dari ElevenLabs dengan waktu per kata. Musik dan 8–15 efek suara diletakkan tepat di kata kuncinya, lalu dicampur ke -14 LUFS. Hasil ElevenLabs di-cache, jadi menjalankan ulang tidak memakan kredit.", "The voice comes from ElevenLabs with per-word timing. Music and 8–15 sound effects land on their key words, then everything is mixed to -14 LUFS. ElevenLabs output is cached, so a rerun costs no credits."),
-          l("Cek still biasanya 3–5 putaran sebelum render. Render panjang dipecah per 400 frame dengan browser baru tiap bagian.", "The still check usually takes 3–5 rounds before rendering. Long renders are split into 400-frame chunks with a fresh browser for each."),
-          l("Keluaran: MP4 1080×1920 30 fps, dan upload.txt berisi ide judul, deskripsi, sumber, dan hashtag.", "Output: a 1080×1920 MP4 at 30 fps, plus an upload.txt with title ideas, a description, sources, and hashtags."),
+          l("/generate-naskah menulis opsi naskah Shorts (120–180 kata) lengkap dengan hook, skor bisa digambar, dan minimal dua sumber. /generate-vidio menjalankan sisanya menjadi MP4 1080×1920. Topik yang sudah dibuat otomatis dilewati.", "/generate-naskah writes Shorts script options (120–180 words) with a hook, a drawability score, and at least two sources. /generate-vidio runs the rest into a 1080×1920 MP4. Topics already made are skipped automatically."),
+          l("Untuk video panjang horizontal (1920×1080, 6–9 menit per bab), /generate-naskah-panjang dan /generate-vidio-panjang memakai template wide, tools/voice_long.py untuk narasi per bab yang di-cache, musik per bab, dan tools/chunks.py untuk render bertahap.", "For long horizontal videos (1920×1080, 6–9 minutes across chapters), /generate-naskah-panjang and /generate-vidio-panjang use the wide template, tools/voice_long.py for cached per-chapter narration, per-chapter music, and tools/chunks.py for chunked rendering."),
+          l("Dua tampilan dunia 3D: gaya lukisan toon dengan garis tinta dan model Kenney (CC0), atau gaya dunia hidup PBR dengan langit HDRI, tekstur/model Poly Haven yang diambil lewat tools/polyhaven.py, serta pohon kelapa, pisang, dan rumah kampung prosedural.", "Two 3D world looks: the painterly toon style with ink lines and Kenney (CC0) models, or the PBR living-world look with an HDRI sky, Poly Haven textures and models fetched through tools/polyhaven.py, plus procedural palms, banana trees, and kampung houses."),
+          l("Suara dari ElevenLabs dengan waktu per kata (angka dan tahun ditulis dengan huruf agar dibaca benar). Musik dan 8–15 efek suara diletakkan di kata kuncinya, lalu dicampur ke -14 LUFS. Hasil ElevenLabs di-cache, jadi menjalankan ulang tidak memakan kredit.", "The voice comes from ElevenLabs with per-word timing (numbers and years are spelled out so they are read right). Music and 8–15 sound effects land on their key words, then everything is mixed to -14 LUFS. ElevenLabs output is cached, so a rerun costs no credits."),
+          l("Cek still biasanya 3–5 putaran sebelum render. Render panjang dipecah per 400 frame dengan browser baru tiap bagian, dan keluaran disertai upload.txt berisi ide judul, deskripsi, sumber, dan hashtag.", "The still check usually takes 3–5 rounds before rendering. Long renders split into 400-frame chunks with a fresh browser for each, and output includes an upload.txt with title ideas, a description, sources, and hashtags."),
         ],
       },
       {
@@ -767,7 +781,7 @@ export const details: Record<string, DetailSource> = {
         items: [
           l("Sains selalu nyata dengan minimal dua sumber, dan sumbernya ikut ditulis di deskripsi video.", "The science is always real with at least two sources, and those sources go into the video description."),
           l("Cerita fiksi ditandai fiksi, sains nyata. Tidak ada tanggal, koran, atau kutipan tokoh nyata yang dikarang.", "Fictional stories are labelled fiction, real science. No dates, newspapers, or quotes from real people are invented."),
-          l("Tokoh, warna, dan desain dibuat sendiri. Model 3D dari Kenney (CC0).", "Characters, colours, and designs are original. 3D models come from Kenney (CC0)."),
+          l("Tokoh tetap (Mbah Sri dan Dimas di versi Indonesia; Della dan Jojo di versi Inggris), warna, dan desain dibuat sendiri. Model 3D dari Kenney dan Poly Haven (CC0).", "Recurring characters (Mbah Sri and Dimas in Indonesian; Della and Jojo in English), colours, and designs are original. 3D assets come from Kenney and Poly Haven (CC0)."),
         ],
       },
     ],

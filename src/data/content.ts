@@ -90,34 +90,34 @@ const projectSource: ProjectSource[] = [
   },
   {
     slug: "applytrack",
-    title: l("ApplyTrack", "ApplyTrack"),
+    title: l("Atra", "Atra"),
     kicker: l("Produk pribadi", "Personal product"),
     year: "2026",
-    tracks: ["software"],
+    tracks: ["software", "ai"],
     summary: l(
-      "Pelacak lamaran kerja pengganti spreadsheet. Setiap lamaran jadi kartu di board Kanban, setiap perubahan tercatat di timeline, dan dashboard menunjukkan job board mana yang paling sering membalas.",
-      "A job application tracker that replaces the spreadsheet. Each application is a card on a Kanban board, each change lands in a timeline, and the dashboard shows which job boards reply most often.",
+      "Pelacak lamaran kerja pengganti spreadsheet (sebelumnya ApplyTrack). Kartu Kanban, timeline otomatis, insight job board, dan draf surat lamaran AI dengan Google Gemini dari CV serta deskripsi lowongan.",
+      "A job application tracker replacing the spreadsheet (formerly ApplyTrack). Kanban cards, an automatic timeline, job-board insights, and AI cover letters drafted with Google Gemini from your CV and job description.",
     ),
     points: [
       l(
-        "Tempel link lowongan, lalu perusahaan, posisi, lokasi, dan gaji terisi dari data JobPosting halamannya. Permintaan ke URL pengguna hanya boleh ke alamat publik, dicek ulang setelah redirect.",
-        "Paste a job link and the company, role, location, and salary fill in from the page's JobPosting data. Requests to user URLs may only reach public addresses, checked again after each redirect.",
+        "Tempel link lowongan atau salin-tempel halaman JobStreet, lalu perusahaan, posisi, lokasi, gaji, dan deskripsi lowongan terisi otomatis. Permintaan ke URL pengguna hanya boleh ke alamat publik, dicek ulang setelah redirect.",
+        "Paste a job link or a JobStreet page, and the company, role, location, salary, and job description fill in automatically. Requests to user URLs may only reach public addresses, checked again after each redirect.",
       ),
       l(
-        "Board Kanban dengan update optimistis. Fungsi pemindah kartu yang sama berjalan di browser dan di dalam transaksi database, jadi urutan di layar selalu sama dengan yang tersimpan.",
-        "A Kanban board with optimistic updates. The same card-moving function runs in the browser and inside the database transaction, so the order on screen always matches what is stored.",
+        "Board Kanban dengan update optimistis memakai fungsi pemindah kartu yang sama di browser dan transaksi database, serta detail lamaran tiga tab: Aktivitas, Detail, dan Surat lamaran.",
+        "A Kanban board with optimistic updates using the same card-moving function in the browser and database transaction, plus a three-tab application detail: Activity, Details, and Cover letter.",
       ),
       l(
-        "JobFinder dan analisis CV: lowongan contoh disaring per provinsi, gaji, dan level, lalu diberi skor kecocokan skill dari CV. Email dan nomor HP disensor sebelum teks CV diproses.",
-        "JobFinder and CV analysis: sample job listings filtered by province, salary, and level, each scored against the skills in a CV. Emails and phone numbers are masked before the CV text is processed.",
+        "Surat lamaran AI dan analisis CV lewat Google Gemini, membaca PDF dengan PDF.js (unpdf). Email dan nomor HP disensor dulu, keduanya hanya berjalan setelah persetujuan pengguna, dan CV baru bisa diunggah langsung dari tab surat lamaran.",
+        "AI cover letters and CV analysis with Google Gemini, reading PDFs via PDF.js (unpdf). Emails and phone numbers are masked first, both wait for user consent, and new CVs can be uploaded right from the cover letter tab.",
       ),
       l(
-        "Impor CSV dari Excel atau Google Sheets dengan kolom dan status yang dikenali dalam dua bahasa, ekspor yang aman dari CSV injection, kalender interview dengan file .ics, dan zona waktu per pengguna.",
-        "CSV import from Excel or Google Sheets with columns and statuses recognised in two languages, an export safe from CSV injection, an interview calendar with .ics files, and a time zone per user.",
+        "Impor CSV dua bahasa dari Excel atau Google Sheets, ekspor aman dari CSV injection, kalender interview dengan file .ics, dan zona waktu per pengguna.",
+        "Two-language CSV import from Excel or Google Sheets, an export safe from CSV injection, an interview calendar with .ics files, and a time zone per user.",
       ),
       l(
-        "Login email atau Google (OAuth + PKCE), batas percobaan login yang disimpan di database, cek password bocor lewat Have I Been Pwned, dan keluar dari semua perangkat.",
-        "Email or Google sign-in (OAuth + PKCE), a failed-login limit stored in the database, a breached-password check through Have I Been Pwned, and sign-out from every device.",
+        "Login email atau Google (OAuth + PKCE), lupa password, verifikasi dan ganti email dengan konfirmasi ke alamat baru, batas percobaan login di database, cek password bocor lewat Have I Been Pwned, dan keluar dari semua perangkat.",
+        "Email or Google sign-in (OAuth + PKCE), forgot password, email verification and email change confirmed at the new address, database-backed login limits, Have I Been Pwned password checks, and sign-out from every device.",
       ),
     ],
     stack: ["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Prisma 7", "Zod", "Tailwind CSS", "Gemini API", "Playwright"],
@@ -132,8 +132,8 @@ const projectSource: ProjectSource[] = [
       kind: "image",
       src: "/projects/applytrack/landing.png",
       alt: l(
-        "Landing page ApplyTrack: judul All your job applications, tidy in one place, di samping pratinjau board dan pengingat interview",
-        "ApplyTrack landing page: the headline beside a preview of the board and an interview reminder",
+        "Landing page Atra: judul All your job applications, tidy in one place, tombol coba akun demo, dan pratinjau board Kanban dengan pengingat interview",
+        "Atra landing page: the headline, a Try the demo account button, and a Kanban board preview with an interview reminder",
       ),
       width: 1440,
       height: 790,
@@ -159,16 +159,16 @@ const projectSource: ProjectSource[] = [
         "Every catalog price keeps its supplier, reference, and verification status.",
       ),
       l(
-        "Asisten AI untuk draft item RAB, ekstraksi item dari PDF/XLSX, dan chat proyek dengan kutipan sumber. Berjalan lokal (Hermes Agent + Ollama) atau lewat API kompatibel OpenAI, dan dalam mode API halaman menyebut host yang menerima data.",
-        "An AI assistant drafts line items, extracts items from PDF/XLSX files, and answers project questions with cited sources. It runs locally (Hermes Agent + Ollama) or through an OpenAI-compatible API, and in API mode the page names the host that receives the data.",
+        "Asisten AI untuk draft item RAB, ekstraksi item dari PDF/XLSX/CSV/foto (OCR Tesseract dengan cadangan OCR AI), dan chat proyek dengan kutipan sumber. Berjalan lokal (Hermes Agent + Ollama) atau lewat API kompatibel OpenAI, dan dalam mode API halaman menyebut host yang menerima data.",
+        "An AI assistant drafts line items, extracts items from PDF/XLSX/CSV/photos (Tesseract OCR with an AI OCR fallback), and answers project questions with cited sources. It runs locally (Hermes Agent + Ollama) or through an OpenAI-compatible API, and in API mode the page names the host that receives the data.",
       ),
       l(
         "Enam peran pengguna, isolasi data per organisasi, dan audit log.",
         "Six user roles, per-organization data isolation, and an audit log.",
       ),
       l(
-        "Kop surat unggahan sendiri di semua PDF, dan pratinjau PDF di dalam web, jadi dokumen tetap bisa dibuka di ponsel.",
-        "A custom uploaded letterhead on every PDF, and an in-app PDF preview, so documents still open on a phone.",
+        "Kop teks dengan logo atau kop gambar, tanda tangan, dan cap perusahaan (bisa dimatikan per penerbitan) di semua PDF, serta pratinjau PDF di dalam web agar tetap terbuka di ponsel.",
+        "A text letterhead with logo or a full image letterhead, plus company signature and stamp (toggleable per issue) on every PDF, and an in-app PDF preview so documents open on a phone.",
       ),
     ],
     stack: ["Next.js", "FastAPI", "PostgreSQL", "Ollama", "Docker", "shadcn/ui"],
@@ -256,8 +256,8 @@ const projectSource: ProjectSource[] = [
         "Switch models mid-thread, and the new agent gets the conversation so far as context. The Research → Review → Execute flow uses one model to research and another to build.",
       ),
       l(
-        "Git bawaan: diff per file, commit satu tombol, dan worktree serta branch per thread supaya beberapa agen bisa mengubah repo yang sama tanpa saling menimpa.",
-        "Built-in git: per-file diffs, one-button commits, and a worktree and branch per thread so several agents can change the same repo without overwriting each other.",
+        "Git bawaan dengan worktree serta branch per thread, tab diff per file, editor dan pengelola file di tab Files (cari teks di dalam file dengan Ctrl+Shift+F, buat/ubah nama/hapus, dan draf tersimpan saat restart), plus terminal dan browser bawaan.",
+        "Built-in git with a worktree and branch per thread, per-file diff tabs, a file editor and manager in the Files tab (search inside files with Ctrl+Shift+F, add/rename/delete, and drafts that survive a restart), plus real terminals and browser tabs.",
       ),
       l(
         "Website terpisah (mugen-web) dengan Next.js 15: halaman unduhan yang mengenali OS, dokumentasi, dan versi rilis yang diambil dari GitHub API.",
@@ -429,15 +429,19 @@ const projectSource: ProjectSource[] = [
     title: l("RAB Mate", "RAB Mate"),
     kicker: l("Produk pribadi", "Personal product"),
     year: "2026",
-    tracks: ["software"],
+    tracks: ["software", "ai"],
     summary: l(
-      "Aplikasi web untuk kontraktor dan jasa interior. RAB jadi satu-satunya sumber data: invoice per termin dan BAST diturunkan darinya, lalu tercetak di A4 dengan kop, cap, dan tanda tangan perusahaan masing-masing.",
-      "A web app for contractors and interior firms. The cost estimate (RAB) is the single source of data: invoices per payment term and handover reports (BAST) are derived from it, then printed on A4 with each company's own letterhead, stamp, and signature.",
+      "Aplikasi web untuk kontraktor dan jasa interior. RAB jadi satu-satunya sumber data: bisa disusun manual atau diimpor dari foto/PDF dengan Gemini, lalu invoice per termin dan BAST diturunkan darinya dan tercetak di A4 dengan kop, cap, dan tanda tangan perusahaan.",
+      "A web app for contractors and interior firms. The cost estimate (RAB) is the single source of data: draft it by hand or import it from a photo or PDF with Gemini, then derive term invoices and handover reports (BAST) printed on A4 with each company's letterhead, stamp, and signature.",
     ),
     points: [
       l(
         "RAB bertingkat per kelompok pekerjaan. Subtotal, diskon, PPN, total, dan terbilang dihitung di satu modul, jadi angka di layar dan di dokumen cetak tidak pernah berbeda.",
         "A tiered RAB grouped by work package. Subtotal, discount, VAT, total, and the amount in words are computed in one module, so the screen and the printed document never disagree.",
+      ),
+      l(
+        "Impor RAB dari foto atau PDF lewat Google Gemini (keluaran JSON sesuai skema Zod). Hasilnya masuk sebagai draf di editor dengan baris kurang yakin ditandai kuning dan cek silang jumlah terhadap dokumen asli.",
+        "Import an RAB from a photo or PDF with Google Gemini (structured JSON checked with Zod). Results land in the editor as a draft, uncertain rows are highlighted in yellow, and totals are cross-checked against the source document.",
       ),
       l(
         "Invoice dibuat dari persentase RAB (misalnya DP 30%), dari salinan semua item, atau kosong, dengan status Draft, Terkirim, Lunas, dan Batal.",
@@ -448,11 +452,11 @@ const projectSource: ProjectSource[] = [
         "The letterhead, logo, stamp, and signature are uploaded once, then switched on or off when printing. Documents stay black on white even when the app is in dark mode.",
       ),
       l(
-        "Setiap akun terikat ke satu perusahaan. Setiap Server Action memeriksa companyId dari sesi, bukan dari input.",
-        "Each account belongs to one company. Every Server Action checks the companyId from the session, never from the input.",
+        "Setiap akun terikat ke satu perusahaan dan setiap Server Action memeriksa companyId dari sesi, lengkap dengan halaman Kebijakan Privasi dan Syarat Layanan.",
+        "Each account belongs to one company and every Server Action checks the companyId from the session, alongside Privacy Policy and Terms of Service pages.",
       ),
     ],
-    stack: ["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Prisma 7", "Zod", "Tailwind CSS"],
+    stack: ["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Prisma 7", "Zod", "Tailwind CSS", "Gemini API"],
     facts: [
       { value: "3", label: l("dokumen dari 1 RAB", "documents from 1 RAB") },
       { value: "4", label: l("status invoice", "invoice statuses") },
@@ -555,34 +559,37 @@ const projectSource: ProjectSource[] = [
     year: "2026",
     tracks: ["skill"],
     summary: l(
-      "Dua skill Claude Code yang mengubah ide cerita menjadi video Shorts animasi dengan narator berbahasa Indonesia. Setiap frame dirender di PC sendiri dengan three.js di dalam Remotion, bukan oleh generator video AI.",
-      "Two Claude Code skills that turn a story idea into an animated Shorts video with an Indonesian narrator. Every frame is rendered on my own PC with three.js inside Remotion, not by an AI video generator.",
+      "Empat skill Claude Code yang mengubah ide cerita menjadi video animasi Shorts vertikal dan video panjang horizontal (plus repo versi Inggris), dirender lokal dengan three.js di dalam Remotion.",
+      "Four Claude Code skills that turn a story idea into vertical animated Shorts and long horizontal videos (plus an English repo), rendered locally with three.js inside Remotion.",
     ),
     points: [
       l(
-        "/generate-naskah meriset minimal dua sumber per topik dan menulis beberapa opsi naskah. /generate-vidio menjalankan sisanya, dari suara sampai MP4 1080×1920.",
-        "/generate-naskah researches at least two sources per topic and writes several script options. /generate-vidio runs the rest, from the voice to a 1080×1920 MP4.",
+        "/generate-naskah dan /generate-vidio untuk Shorts 1080×1920, serta versi -panjang untuk video horizontal 1920×1080 (6–9 menit per bab).",
+        "/generate-naskah and /generate-vidio build 1080×1920 Shorts, while the -panjang skills build 6–9 minute horizontal 1920×1080 videos by chapter.",
       ),
       l(
-        "Narasi ElevenLabs menyimpan waktu tiap kata. Caption per kata, potongan shot, dan efek suara mengikuti waktu itu.",
-        "The ElevenLabs narration stores the timing of every word. Word-by-word captions, shot cuts, and sound effects all follow that timing.",
+        "Dua gaya visual 3D: gaya lukisan toon awal dan tampilan dunia hidup PBR (langit HDRI, tekstur/model CC0 dari Poly Haven, pohon dan rumah prosedural) dengan cast tetap (Mbah Sri dan Dimas).",
+        "Two 3D visual looks: the original painterly toon style and a PBR living-world look (HDRI sky, Poly Haven CC0 textures and models, procedural trees and kampung houses) with a recurring cast (Mbah Sri and Dimas).",
       ),
       l(
-        "Satu kalimat jadi satu shot. Claude merender satu still per shot dan memeriksanya sebelum render final: benda kunci terlihat, tokoh tidak terpotong, wajah tidak tertutup caption.",
-        "One sentence becomes one shot. Claude renders a still per shot and checks it before the final render: the key object is visible, no character is cut off, no face sits under a caption.",
+        "Narasi ElevenLabs menyimpan waktu tiap kata untuk sinkronisasi caption, potongan shot, dan efek suara. Claude merender still per shot dan memeriksanya sebelum render final.",
+        "ElevenLabs narration stores per-word timing to drive captions, shot cuts, and sound effects. Claude renders a still per shot and inspects it before the final render.",
       ),
       l(
-        "Sains di setiap video wajib nyata dan bersumber. Ceritanya boleh fiksi, tapi tidak ada kejadian, tanggal, atau kutipan yang dikarang lalu disajikan sebagai fakta.",
-        "The science in every video has to be real and sourced. The story may be fiction, but no event, date, or quote is invented and presented as fact.",
+        "Sains di setiap video wajib nyata dari minimal dua sumber terpercaya. Ceritanya boleh fiksi, tapi tidak ada kejadian, tanggal, atau kutipan yang dikarang sebagai fakta.",
+        "The science in every video has to be real from at least two reliable sources. The story may be fiction, but no event, date, or quote is invented as fact.",
       ),
     ],
     stack: ["Claude Code", "Remotion", "three.js", "TypeScript", "Python", "ElevenLabs", "ffmpeg"],
     facts: [
-      { value: "2", label: l("perintah", "commands") },
-      { value: "11", label: l("video jadi", "finished videos") },
-      { value: "55–65", label: l("detik per video", "seconds per video") },
+      { value: "4", label: l("perintah skill", "skill commands") },
+      { value: "17", label: l("video di repo", "videos in the repo") },
+      { value: "2", label: l("format: Shorts & panjang", "formats: Shorts & long") },
     ],
-    repos: [{ label: "cartoon-3d-shorts", href: gh("cartoon-3d-shorts") }],
+    repos: [
+      { label: "cartoon-3d-shorts", href: gh("cartoon-3d-shorts"), short: "ID" },
+      { label: "cartoon-3d-shorts-en", href: gh("cartoon-3d-shorts-en"), short: "EN" },
+    ],
     visual: {
       kind: "image",
       src: "/projects/cartoon/sampul.jpg",
